@@ -21,14 +21,14 @@
       {%- assign pz_methods = pz_methods | append: pz_parts[1] -%}
       {%- assign pz_colors = pz_colors | append: pz_parts[2] -%}
       {%- assign pz_count = pz_count | plus: 1 -%}
-      {% render 'product-card', product: pz_product, heading: 'h3' %}
     {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
 {%- assign pz_methods = pz_methods | split: ',' | uniq | compact -%}
 {%- assign pz_colors = pz_colors | split: ',' | uniq | compact -%}
 
-<div class="ms-pz">
+{%- comment -%} Product pages are where the text is added; the shop link takes visitors there. {%- endcomment -%}
+<div class="ms-pz ms-pz--lux">
   <nav class="ms-breadcrumb ms-wrap" aria-label="{{ 'general.breadcrumb' | t | escape }}">
     <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
     <span aria-hidden="true">/</span>
@@ -39,84 +39,49 @@
     <div class="ms-pz__intro">
       <p class="ms-eyebrow">{{ 'personalize.eyebrow' | t }}</p>
       <h1 class="ms-heading">{{ 'personalize.title' | t }}</h1>
-      <p class="ms-pz__lede">{{ 'personalize.lede' | t }}</p>
+      <p class="ms-pz__lede">{{ 'personalize.lux_lede' | t }}</p>
       <p class="ms-pz__line">{{ 'home.personal_line' | t }}</p>
       <div class="ms-pz__actions">
-        <a class="ms-button ms-button--primary" href="#PzProductsTitle">{{ 'personalize.hero_cta' | t }} {% render 'icon', name: 'arrow-right' %}</a>
-        <a class="ms-button ms-button--outline" href="#PzTryTitle">{% render 'icon', name: 'pen' %} {{ 'personalize.try_cta' | t }}</a>
+        <a class="ms-button ms-button--primary" href="{{ routes.all_products_collection_url }}">{{ 'personalize.hero_cta' | t }} {% render 'icon', name: 'arrow-right' %}</a>
+        <a class="ms-button ms-button--outline" href="#ContactFormPz">{% render 'icon', name: 'mail' %} {{ 'personalize.lux_contact_cta' | t }}</a>
       </div>
-      <ul class="ms-pz__badges" role="list">
-        <li>{% render 'icon', name: 'pen' %}{{ 'personalize.what_value' | t }}</li>
-        {%- if pz_methods.size > 0 -%}<li>{% render 'icon', name: 'needle' %}{{ pz_methods | join: ' · ' }}</li>{%- endif -%}
-        <li>{% render 'icon', name: 'leather' %}{{ 'personalize.badge_all' | t }}</li>
-      </ul>
     </div>
     <div class="ms-pz__film">
       {% render 'film', name: 'film-personalize', label: 'personalize.film_label' | t %}
     </div>
   </header>
 
-  <section class="ms-section ms-wrap" aria-labelledby="PzStepsTitle">
-    <h2 id="PzStepsTitle" class="ms-pz__subhead">{{ 'personalize.steps_title' | t }}</h2>
-    <ol class="ms-pz__steps">
-      <li><span class="ms-pz__icon">{% render 'icon', name: 'bag' %}</span><b>01</b><h3>{{ 'personalize.step1_title' | t }}</h3><p>{{ 'personalize.step1_text' | t }}</p></li>
-      <li><span class="ms-pz__icon">{% render 'icon', name: 'pen' %}</span><b>02</b><h3>{{ 'personalize.step2_title' | t }}</h3><p>{{ 'personalize.step2_text' | t }}</p></li>
-      <li><span class="ms-pz__icon">{% render 'icon', name: 'needle' %}</span><b>03</b><h3>{{ 'personalize.step3_title' | t }}</h3><p>{{ 'personalize.step3_text' | t }}</p></li>
-    </ol>
-  </section>
-
-  <section class="ms-pz__try" aria-labelledby="PzTryTitle" data-pz-try>
-    <div class="ms-wrap"><div class="ms-pz__try-grid">
-      <div class="ms-pz__swatch">
-        <span class="ms-pz__plate ms-pers__plate" data-pz-plate data-tone="{{ pz_colors.first | downcase | default: 'gold' }}"><span data-pz-text>{{ 'personalize.preview_sample' | t }}</span></span>
-        <span class="ms-pz__stitch" aria-hidden="true"></span>
-      </div>
-      <div class="ms-pz__try-copy">
-        <p class="ms-eyebrow">{{ 'personalize.try_eyebrow' | t }}</p>
-        <h2 id="PzTryTitle" class="ms-heading">{{ 'personalize.try_title' | t }}</h2>
-        <label class="ms-pz__field">
-          <span>{{ 'personalize.try_input' | t }}</span>
-          <input type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="{{ 'personalize.preview_sample' | t | escape }}" data-pz-input>
-        </label>
-        {%- if pz_colors.size > 0 -%}
-          <fieldset class="ms-pz__colors">
-            <legend>{{ 'personalize.color_label' | t }}</legend>
-            {%- for color in pz_colors -%}
-              {%- assign color_key = color | downcase -%}
-              <label class="ms-pz__chip"><input type="radio" name="pz-tone" value="{{ color_key }}"{% if forloop.first %} checked{% endif %} data-pz-tone><span><span class="ms-pers__dot ms-pers__dot--{{ color_key }}" aria-hidden="true"></span>{{ color }}</span></label>
-            {%- endfor -%}
-          </fieldset>
-        {%- endif -%}
-        <p class="ms-pz__note">{{ 'personalize.demo_caption' | t }}</p>
-      </div>
-    </div></div>
-  </section>
-
-  {% render 'bespoke' %}
-
-  <section class="ms-section ms-section--tint" aria-labelledby="PzProductsTitle">
+  <section class="ms-pzx" aria-labelledby="PzCraftTitle">
     <div class="ms-wrap">
-      <header class="ms-section__head ms-section__head--center">
-        <p class="ms-eyebrow">{{ 'personalize.label' | t }}</p>
-        <h2 id="PzProductsTitle" class="ms-heading" tabindex="-1">{{ 'personalize.products_title' | t }}</h2>
-      </header>
-      {%- if pz_count > 0 -%}
-        <div class="ms-grid">{{ pz_cards }}</div>
-      {%- else -%}
-        <p class="ms-pz__empty">{{ 'personalize.none' | t }}</p>
-      {%- endif -%}
+      <p class="ms-eyebrow ms-pzx__eyebrow">{{ 'personalize.lux_eyebrow' | t }}</p>
+      <h2 id="PzCraftTitle" class="ms-pzx__title">{{ 'personalize.lux_title' | t }}</h2>
+      <div class="ms-pzx__cols">
+        <div class="ms-pzx__col">
+          <span class="ms-pzx__num">I</span>
+          <h3>{{ 'personalize.lux_what_title' | t }}</h3>
+          <p>{{ 'personalize.lux_what_text' | t }}</p>
+        </div>
+        <div class="ms-pzx__col">
+          <span class="ms-pzx__num">II</span>
+          <h3>{{ 'personalize.lux_how_title' | t }}</h3>
+          <p>{{ 'personalize.lux_how_text' | t }}{% if pz_methods.size > 0 %} <em>{{ pz_methods | join: ' · ' }}</em>{% endif %}</p>
+        </div>
+        <div class="ms-pzx__col">
+          <span class="ms-pzx__num">III</span>
+          <h3>{{ 'personalize.lux_colour_title' | t }}</h3>
+          {%- if pz_colors.size > 0 -%}
+            <ul class="ms-pzx__colors" role="list">
+              {%- for color in pz_colors -%}{%- assign color_key = color | downcase -%}<li><span class="ms-pers__dot ms-pers__dot--{{ color_key }}" aria-hidden="true"></span>{{ color }}</li>{%- endfor -%}
+            </ul>
+          {%- endif -%}
+          <p>{{ 'personalize.lux_colour_text' | t }}</p>
+        </div>
+      </div>
+      <p class="ms-pzx__note">{{ 'personalize.lux_note' | t }}</p>
     </div>
   </section>
 
-  <section class="ms-section ms-wrap ms-pz__policy" aria-labelledby="PzPolicyTitle">
-    <h2 id="PzPolicyTitle" class="ms-heading">{{ 'personalize.policy_title' | t }}</h2>
-    <ul>
-      <li>{% render 'icon', name: 'check' %}<span>{{ 'personalize.policy_spelling' | t }}</span></li>
-      <li>{% render 'icon', name: 'clock' %}<span>{{ 'personalize.prepared_note' | t }}</span></li>
-      <li>{% render 'icon', name: 'return' %}<span>{{ 'personalize.returns_note' | t }}{% if shop.refund_policy.url != blank %} <a href="{{ shop.refund_policy.url }}">{{ 'faq.refund_link' | t }}</a>{% endif %}</span></li>
-      <li>{% render 'icon', name: 'mail' %}<span>{{ 'personalize.questions' | t }} <a href="mailto:{{ contact_email | escape }}">{{ contact_email }}</a></span></li>
-    </ul>
-  </section>
+  {% render 'contact-card', id: 'ContactFormPz', heading: 'h2', compact: true %}
 </div>
 {% schema %}
 { "name": "Personalize page", "settings": [] }

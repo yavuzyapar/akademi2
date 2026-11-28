@@ -135,11 +135,9 @@ bu bölüm görünmez; Margaux, Everett, Soren ve Heart'ta yalnızca doğru foto
 
 ## Kişiselleştirme sayfası
 
-`sections/personalize.liquid` (Personalize Your Piece): üstte yazılar ve yanında `film-personalize` videosu (günlük
-hayatta taşınan çantalar; kart, para ya da yazı yok), ikonlu üç adım, ve **canlı önizleme**: ziyaretçi baş harflerini
-yazar, renk seçer (gümüş, altın, şeffaf, siyah, kırmızı; mağazadaki gerçek seçenekler) ve metni deri bir yüzeyde görür.
-Önizlemenin altında, deride sonucun farklı görüneceği açıkça yazar. Sonra e-posta ile özel istek bölümü ve
-kişiselleştirilebilen ürünler gelir.
+`sections/personalize.liquid`: sade ve zarif. Üstte yazılar ve `film-personalize` videosu; ardından koyu bir bölümde
+kişiselleştirmenin ne olduğu (harfleriniz, yöntem: lazer kazıma · kabartma, mağazadaki gerçek renkler, sipariş sonrası
+hazırlanır); en altta iletişim formu. Ürün listesi ve canlı önizleme kaldırıldı (metin ürün sayfasında eklenir).
 
 ## Telefonun üst kenarı
 

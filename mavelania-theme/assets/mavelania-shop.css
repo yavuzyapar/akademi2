@@ -4566,6 +4566,27 @@ html { background-color: #f6f1e7; }
 /* About block: photograph, one line, one button */
 .ms-house__facts { display: none; }
 
+/* ── 44 Personalize page, quiet ──────────────────────────────────────── */
+.ms-pzx { padding-block: clamp(56px, 8vw, 120px); background: linear-gradient(160deg, #3d281c 0%, #2a1c14 100%); color: #f3e9dc; text-align: center; }
+.ms-pzx__eyebrow { color: #e2c27e; }
+.ms-pzx__title { max-width: 18ch; margin: 12px auto 0; color: #fff; font: 300 clamp(2.2rem, 4.4vw, 3.8rem)/1.08 var(--ms-serif); letter-spacing: -.01em; }
+.ms-pzx__cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 1100px; margin: clamp(36px, 5vw, 64px) auto 0; border-top: 1px solid rgba(226, 194, 126, .28); }
+.ms-pzx__col { display: grid; justify-items: center; align-content: start; gap: 12px; padding: clamp(26px, 3vw, 40px) clamp(10px, 2vw, 28px); border-bottom: 1px solid rgba(226, 194, 126, .18); }
+.ms-pzx__num { color: #e2c27e; font: 300 2rem/1 var(--ms-serif); }
+.ms-pzx__col h3 { margin: 0; color: #fff; font: 400 clamp(1.4rem, 2vw, 1.8rem)/1.15 var(--ms-serif); letter-spacing: .02em; }
+.ms-pzx__col p { max-width: 34ch; margin: 0; color: rgba(243, 233, 220, .8); font: 300 15.5px/1.75 var(--ms-sans); }
+.ms-pzx__col em { display: block; margin-top: 8px; color: #e2c27e; font: italic 400 1.1rem/1.4 var(--ms-serif); }
+.ms-pzx__colors { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; margin: 0; padding: 0; list-style: none; }
+.ms-pzx__colors li { display: inline-flex; align-items: center; gap: 7px; color: #f3e9dc; font: 400 13.5px/1 var(--ms-sans); letter-spacing: .04em; }
+.ms-pzx__colors .ms-pers__dot { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); }
+.ms-pzx__note { max-width: 56ch; margin: clamp(28px, 4vw, 44px) auto 0; color: rgba(243, 233, 220, .62); font: italic 400 1.05rem/1.6 var(--ms-serif); }
+@media (min-width: 860px) {
+  .ms-pzx__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid rgba(226, 194, 126, .28); }
+  .ms-pzx__col { border-bottom: 0; }
+  .ms-pzx__col + .ms-pzx__col { border-left: 1px solid rgba(226, 194, 126, .18); }
+}
+.ms-pz--lux .ms-contact { padding-block: clamp(48px, 6vw, 96px); }
+
 /* ── 14 Motion & print safety ──────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .ms-hero__slide,
