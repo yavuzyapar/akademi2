@@ -211,10 +211,25 @@
         </div>
       </section>
     {%- endif -%}
-    {%- if i == 1 -%}{% render 'leather-seal', tone: 'cream' %}{%- endif -%}
   {%- endfor -%}
 
-  {% render 'bespoke', tone: 'green' %}
+  {%- comment -%} Personalization in one band (the full version is on the Personalize and About pages) {%- endcomment -%}
+  {%- liquid
+    assign hb_pz_url = routes.all_products_collection_url | append: '?view=personalize'
+    if pages['personalize'] != blank
+      assign hb_pz_url = pages['personalize'].url
+    endif
+  -%}
+  <section class="ms-pzband" id="bespoke" aria-labelledby="HomePzTitle" data-chapter="green">
+    <div class="ms-wrap"><div class="ms-pzband__inner">
+      <span class="ms-pzband__mark" aria-hidden="true">M.A.</span>
+      <div class="ms-pzband__copy">
+        <h2 id="HomePzTitle" class="ms-pzband__title">{{ 'home.pz_band_title' | t }}</h2>
+        <p>{{ 'home.pz_band_text' | t }}</p>
+      </div>
+      <a class="ms-button ms-button--primary" href="{{ hb_pz_url }}">{% render 'icon', name: 'pen' %} {{ 'home.cta_personalize' | t }}</a>
+    </div></div>
+  </section>
 
   {%- comment -%} ── Also in the shop ── {%- endcomment -%}
   {%- if collections['phone-cases'].products_count > 0 or collections['accessories'].products_count > 0 -%}

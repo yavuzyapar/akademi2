@@ -4537,6 +4537,35 @@ html { background-color: #f6f1e7; }
   .ms-ab__company-head { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ── 43 Home, lighter ──────────────────────────────────────────────────
+   Chapter films are 9:16 and never taller than the screen under the
+   header, so the whole film is in view; they sit beside the words and
+   pieces instead of stretching to their height. */
+@media (min-width: 700px) {
+  .ms-feature--film .ms-feature__media { align-self: start; display: block; position: sticky; top: calc(var(--ms-sticky, 120px) + 16px); }
+  .ms-feature--film .ms-feature__media .ms-film { flex: none; width: min(100%, calc((100svh - 170px) * 9 / 16)); height: auto; min-height: 0; aspect-ratio: 9 / 16; margin-inline: auto; }
+  .ms-chapter--flip .ms-feature--film .ms-feature__media .ms-film { margin-inline: auto 0; }
+  .ms-feature--film:not(.ms-chapter--flip .ms-feature--film) .ms-feature__media .ms-film { margin-inline: 0 auto; }
+}
+
+/* Personalization in one band */
+.ms-pzband { padding-block: clamp(28px, 4vw, 56px); }
+.ms-pzband__inner { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; align-items: center; gap: 16px 32px; padding: clamp(22px, 3vw, 36px); border-radius: var(--ms-radius, 14px); background: linear-gradient(135deg, #5a3a26, #3d281c); color: #f6efe4; }
+.ms-pzband__mark { display: grid; width: 84px; height: 84px; place-items: center; border: 2px dashed rgba(240, 214, 170, .5); border-radius: 50%; color: #e2c27e; font: 500 1.35rem/1 var(--ms-serif); letter-spacing: .12em; text-shadow: 0 1px 0 #f3dc9a, 0 -1px 0 #7d5a24; }
+.ms-pzband__title { margin: 0; color: #fff; font: 400 clamp(1.7rem, 2.6vw, 2.3rem)/1.1 var(--ms-serif); }
+.ms-pzband__copy p { max-width: 52ch; margin: 6px 0 0; color: rgba(246, 239, 228, .85); font: 400 15.5px/1.6 var(--ms-sans); }
+.ms-pzband .ms-button--primary { border-color: #f6efe4; background: #f6efe4; color: #3d281c; }
+.ms-pzband .ms-button--primary:hover { background: #fff; }
+@media (min-width: 760px) {
+  .ms-pzband__inner { grid-template-columns: auto minmax(0, 1fr) auto; }
+}
+@media (max-width: 699px) {
+  .ms-pzband .ms-button { width: 100%; justify-content: center; }
+}
+
+/* About block: photograph, one line, one button */
+.ms-house__facts { display: none; }
+
 /* ── 14 Motion & print safety ──────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .ms-hero__slide,
