@@ -1,171 +1,161 @@
+{%- comment -%}
+  About Mavelania, rebuilt.
+
+  1. Opening: the brand line and a short film of the Valeria carried
+     through the city.
+  2. Statement: one sentence, large.
+  3. Three beliefs, each beside one short film, alternating sides.
+  4. Personalization by email (snippets/bespoke.liquid).
+  5. What we make: links into the collections.
+  6. Company details: the public register facts in one card.
+
+  Films live in assets/ (film-about-valeria, film-atelier, film-about-tote,
+  film-personalize); they play muted on a loop, with no pause button.
+{%- endcomment -%}
 {%- liquid
   assign cards_url = routes.root_url | append: 'collections/types?q=Card%20Holder'
   if collections['card-holders'].url != blank
     assign cards_url = collections['card-holders'].url
   endif
+  assign contact_email = settings.contact_email | default: 'info@mavelania.com'
+  assign pz_url = routes.all_products_collection_url | append: '?view=personalize'
+  if pages['personalize'] != blank
+    assign pz_url = pages['personalize'].url
+  endif
 -%}
-<article class="mv-about ms-about ms-chapters" data-chapters>
-  <header class="ms-about__hero" data-chapter="cream">
-    <p class="ms-eyebrow">{{ 'story.eyebrow' | t }}</p>
-    <h1 class="ms-about__title">{{ 'about.brand_title' | t }}</h1>
-    <p class="ms-about__lede">{{ 'story.p1' | t }}</p>
+<article class="ms-ab" data-chapters>
+
+  {%- comment -%} 1. Opening {%- endcomment -%}
+  <header class="ms-ab__hero ms-wrap" data-chapter="cream">
+    <div class="ms-ab__intro">
+      <p class="ms-eyebrow">{{ 'story.eyebrow' | t }}</p>
+      <h1 class="ms-ab__title">{{ 'about.brand_title' | t }}</h1>
+      <p class="ms-ab__lede">{{ 'story.p1' | t }}</p>
+      <div class="ms-ab__actions">
+        <a class="ms-button ms-button--primary" href="{{ routes.all_products_collection_url }}">{{ 'about.cta_shop' | t }} {% render 'icon', name: 'arrow-right' %}</a>
+        <a class="ms-button ms-button--outline" href="{{ pz_url }}">{% render 'icon', name: 'pen' %} {{ 'home.cta_personalize' | t }}</a>
+      </div>
+      <ul class="ms-ab__facts" role="list">
+        <li>{% render 'icon', name: 'leather' %}<span>{{ 'about.fact_leather' | t }}</span></li>
+        <li>{% render 'icon', name: 'needle' %}<span>{{ 'about.fact_hand' | t }}</span></li>
+        <li>{% render 'icon', name: 'pen' %}<span>{{ 'about.fact_personal' | t }}</span></li>
+      </ul>
+    </div>
+    <div class="ms-ab__hero-film">
+      {% render 'film', name: 'film-about-valeria', label: 'about.film_hero_label' | t, product: all_products['valeria-leather-shoulder-bag'] %}
+    </div>
   </header>
 
-
-  {%- comment -%} Three beliefs, each beside one short film, alternating sides. One film per screen, never a row of them. {%- endcomment -%}
-  {%- for i in (1..3) -%}
-    {%- liquid
-      case i
-        when 1
-          assign ab_tone = 'cream'
-          assign ab_num = 'I'
-          assign ab_title = 'philosophy.craft_title' | t
-          assign ab_text = 'philosophy.craft_text' | t
-          assign ab_quote = 'story.p2' | t
-          assign ab_film = 'film-atelier'
-          assign ab_wide = false
-          assign ab_handle = ''
-        when 2
-          assign ab_tone = 'coffee'
-          assign ab_num = 'II'
-          assign ab_title = 'philosophy.simplicity_title' | t
-          assign ab_text = 'philosophy.simplicity_text' | t
-          assign ab_quote = 'story.p4' | t
-          assign ab_film = 'film-isadora'
-          assign ab_wide = false
-          assign ab_handle = 'isadora-leather-shoulder-bag'
-        else
-          assign ab_tone = 'green'
-          assign ab_num = 'III'
-          assign ab_title = 'philosophy.personal_title' | t
-          assign ab_text = 'philosophy.personal_text' | t
-          assign ab_quote = 'story.p3' | t
-          assign ab_film = 'film-amelie'
-          assign ab_wide = false
-          assign ab_handle = 'amelie-suede-leather-tote-bag'
-      endcase
-    -%}
-    <section class="ms-belief ms-belief--{{ ab_tone }}{% if i == 2 %} ms-belief--flip{% endif %}" aria-labelledby="Belief{{ i }}" data-chapter="{{ ab_tone }}">
-      <div class="ms-belief__film{% if ab_wide %} ms-belief__film--wide{% endif %}">
-        {%- assign ab_product = blank -%}
-        {%- if ab_handle != blank -%}{%- assign ab_product = all_products[ab_handle] -%}{%- endif -%}
-        {% render 'film', name: ab_film, label: ab_title, wide: ab_wide, product: ab_product %}
-      </div>
-      <div class="ms-belief__copy">
-        <p class="ms-chapter__num" aria-hidden="true">{{ ab_num }}</p>
-        <h2 id="Belief{{ i }}" class="ms-belief__title">{{ ab_title }}</h2>
-        <p class="ms-belief__text">{{ ab_text }}</p>
-        <blockquote class="ms-belief__quote">{{ ab_quote }}</blockquote>
-      </div>
-    </section>
-  {%- endfor -%}
-
-  {% render 'bespoke', tone: 'green' %}
-
-  <section class="ms-about__make" aria-labelledby="AboutMakeTitle" data-chapter="cream">
-    <p class="ms-about__signature">{{ 'story.signature' | t }}</p>
-    <h2 id="AboutMakeTitle" class="ms-heading">{{ 'about.make_title' | t }}</h2>
-    <p>{{ 'about.make_body_new' | t }}</p>
-    <nav class="ms-catnav" aria-label="{{ 'about.make_title' | t | escape }}">
-      {%- if collections['bags'].url != blank -%}<a href="{{ collections['bags'].url }}">{{ 'navigation.bags' | t }}</a>{%- endif -%}
-      {%- if collections['wallets-purses'].url != blank -%}<a href="{{ collections['wallets-purses'].url }}">{{ 'navigation.wallets_short' | t }}</a>{%- endif -%}
-      <a href="{{ cards_url }}">{{ 'navigation.card_holders' | t }}</a>
-      {%- if collections['phone-cases'].products_count > 0 -%}<a href="{{ collections['phone-cases'].url }}">{{ 'navigation.phone_cases' | t }}</a>{%- endif -%}
-      {%- if collections['accessories'].products_count > 0 -%}<a href="{{ collections['accessories'].url }}">{{ 'navigation.accessories' | t }}</a>{%- endif -%}
-    </nav>
+  {%- comment -%} 2. Statement {%- endcomment -%}
+  <section class="ms-ab__statement" aria-label="{{ 'about.statement_title' | t | escape }}" data-chapter="coffee">
+    <div class="ms-wrap">
+      <p class="ms-ab__quote">{{ 'story.p2' | t }}</p>
+      <p class="ms-ab__sign">{{ 'story.signature' | t }}</p>
+    </div>
   </section>
 
+  {%- comment -%} 3. Three beliefs {%- endcomment -%}
+  <div class="ms-ab__beliefs ms-wrap">
+    {%- for i in (1..3) -%}
+      {%- liquid
+        case i
+          when 1
+            assign ab_num = 'I'
+            assign ab_title = 'philosophy.craft_title' | t
+            assign ab_text = 'philosophy.craft_text' | t
+            assign ab_more = 'about.craft_body' | t
+            assign ab_film = 'film-atelier'
+          when 2
+            assign ab_num = 'II'
+            assign ab_title = 'philosophy.simplicity_title' | t
+            assign ab_text = 'philosophy.simplicity_text' | t
+            assign ab_more = 'story.p4' | t
+            assign ab_film = 'film-about-tote'
+          else
+            assign ab_num = 'III'
+            assign ab_title = 'philosophy.personal_title' | t
+            assign ab_text = 'philosophy.personal_text' | t
+            assign ab_more = 'story.p3' | t
+            assign ab_film = 'film-personalize'
+        endcase
+      -%}
+      <section class="ms-ab__belief{% if i == 2 %} ms-ab__belief--flip{% endif %}" aria-labelledby="AbBelief{{ i }}">
+        <div class="ms-ab__film">
+          {% render 'film', name: ab_film, label: ab_title %}
+        </div>
+        <div class="ms-ab__copy">
+          <p class="ms-ab__num" aria-hidden="true">{{ ab_num }}</p>
+          <h2 id="AbBelief{{ i }}" class="ms-ab__h2">{{ ab_title }}</h2>
+          <p class="ms-ab__text">{{ ab_text }}</p>
+          <p class="ms-ab__more">{{ ab_more }}</p>
+          {%- if i == 3 -%}
+            <a class="ms-ab__link" href="{{ pz_url }}">{{ 'home.cta_personalize' | t }} {% render 'icon', name: 'arrow-right' %}</a>
+          {%- endif -%}
+        </div>
+      </section>
+    {%- endfor -%}
+  </div>
 
-  <section class="mv-about-block mv-about-company" aria-labelledby="aboutCompany" data-chapter="cream">
-    <h2 id="aboutCompany">{{ 'about.company_title' | t }}</h2>
-    <p class="mv-about-company-lede">{{ 'about.company_lede' | t }}</p>
+  {%- comment -%} 4. Personalization by email {%- endcomment -%}
+  {% render 'bespoke', tone: 'green' %}
 
-    <dl class="mv-about-facts">
-      <div>
-        <dt>{{ 'about.fact_brand' | t }}</dt>
-        <dd>{{ settings.organization_name | default: shop.name }}</dd>
+  {%- comment -%} 5. What we make {%- endcomment -%}
+  <section class="ms-ab__make" aria-labelledby="AbMakeTitle" data-chapter="cream">
+    <div class="ms-wrap">
+      <h2 id="AbMakeTitle" class="ms-ab__h2">{{ 'about.make_title' | t }}</h2>
+      <p class="ms-ab__make-text">{{ 'about.make_body_new' | t }}</p>
+      <nav class="ms-ab__cats" aria-label="{{ 'about.make_title' | t | escape }}">
+        {%- if collections['bags'].url != blank -%}<a href="{{ collections['bags'].url }}">{{ 'navigation.bags' | t }} {% render 'icon', name: 'arrow-right' %}</a>{%- endif -%}
+        {%- if collections['wallets-purses'].url != blank -%}<a href="{{ collections['wallets-purses'].url }}">{{ 'navigation.wallets_short' | t }} {% render 'icon', name: 'arrow-right' %}</a>{%- endif -%}
+        <a href="{{ cards_url }}">{{ 'navigation.card_holders' | t }} {% render 'icon', name: 'arrow-right' %}</a>
+        {%- if collections['phone-cases'].products_count > 0 -%}<a href="{{ collections['phone-cases'].url }}">{{ 'navigation.phone_cases' | t }} {% render 'icon', name: 'arrow-right' %}</a>{%- endif -%}
+        {%- if collections['accessories'].products_count > 0 -%}<a href="{{ collections['accessories'].url }}">{{ 'navigation.accessories' | t }} {% render 'icon', name: 'arrow-right' %}</a>{%- endif -%}
+      </nav>
+    </div>
+  </section>
+
+  {%- comment -%} 6. Company details {%- endcomment -%}
+  <section class="ms-ab__company ms-wrap" aria-labelledby="AbCompanyTitle" data-chapter="cream">
+    <div class="ms-ab__company-card">
+      <div class="ms-ab__company-head">
+        <span class="ms-ab__company-icon">{% render 'icon', name: 'building' %}</span>
+        <div>
+          <h2 id="AbCompanyTitle" class="ms-ab__h2">{{ 'about.company_title' | t }}</h2>
+          <p>{{ 'about.company_lede' | t }}</p>
+        </div>
       </div>
+      <dl class="ms-ab__facts-list">
+        <div><dt>{{ 'about.fact_brand' | t }}</dt><dd>{{ settings.organization_name | default: shop.name }}</dd></div>
+        {%- if settings.legal_name != blank -%}<div><dt>{{ 'about.fact_legal' | t }}</dt><dd>{{ settings.legal_name }}</dd></div>{%- endif -%}
+        {%- if settings.legal_entity_type != blank -%}<div><dt>{{ 'about.fact_entity' | t }}</dt><dd>{{ settings.legal_entity_type }}</dd></div>{%- endif -%}
+        {%- if settings.legal_jurisdiction != blank -%}<div><dt>{{ 'about.fact_jurisdiction' | t }}</dt><dd>{{ settings.legal_jurisdiction }}</dd></div>{%- endif -%}
+        {%- if settings.legal_filing_id != blank -%}<div><dt>{{ 'about.fact_filing_id' | t }}</dt><dd>{{ settings.legal_filing_id }}</dd></div>{%- endif -%}
+        {%- if settings.legal_filing_date != blank -%}
+          <div><dt>{{ 'about.fact_founded' | t }}</dt><dd>{{ settings.legal_filing_date }}</dd></div>
+        {%- elsif settings.founding_date != blank -%}
+          <div><dt>{{ 'about.fact_founded' | t }}</dt><dd>{{ settings.founding_date }}</dd></div>
+        {%- endif -%}
+        {%- if settings.legal_registered_agent != blank -%}<div><dt>{{ 'about.fact_agent' | t }}</dt><dd>{{ settings.legal_registered_agent }}</dd></div>{%- endif -%}
+        {%- if settings.legal_registered_office_street != blank -%}
+          <div class="ms-ab__fact-wide">
+            <dt>{{ 'about.fact_office' | t }}</dt>
+            <dd>
+              {{ settings.legal_registered_office_street }}, {{ settings.legal_registered_office_city }}, {{ settings.legal_registered_office_region }} {{ settings.legal_registered_office_postal }}, {{ settings.legal_registered_office_country_name | default: settings.legal_registered_office_country }}
+              <small>{{ 'about.office_note' | t }}</small>
+            </dd>
+          </div>
+        {%- endif -%}
+        <div class="ms-ab__fact-wide"><dt>{{ 'about.fact_contact' | t }}</dt><dd><a href="mailto:{{ contact_email | escape }}" data-no-veil>{{ contact_email }}</a></dd></div>
+      </dl>
+      <p class="ms-ab__registry">
+        {{ 'about.registry_note_short' | t }}
+        <a href="https://wyobiz.wyo.gov/Business/FilingSearch.aspx" target="_blank" rel="noopener noreferrer">{{ 'about.registry_link' | t }} {% render 'icon', name: 'arrow-right' %}</a>
+      </p>
+    </div>
 
-      {% if settings.legal_name != blank %}
-        <div>
-          <dt>{{ 'about.fact_legal' | t }}</dt>
-          <dd>{{ settings.legal_name }}</dd>
-        </div>
-      {% endif %}
-
-      {% if settings.legal_entity_type != blank %}
-        <div>
-          <dt>{{ 'about.fact_entity' | t }}</dt>
-          <dd>{{ settings.legal_entity_type }}</dd>
-        </div>
-      {% endif %}
-
-      {% if settings.legal_jurisdiction != blank %}
-        <div>
-          <dt>{{ 'about.fact_jurisdiction' | t }}</dt>
-          <dd>{{ settings.legal_jurisdiction }}</dd>
-        </div>
-      {% endif %}
-
-      {% if settings.legal_filing_id != blank %}
-        <div>
-          <dt>{{ 'about.fact_filing_id' | t }}</dt>
-          <dd>{{ settings.legal_filing_id }}</dd>
-        </div>
-      {% endif %}
-
-      {% if settings.legal_filing_date != blank %}
-        <div>
-          <dt>{{ 'about.fact_founded' | t }}</dt>
-          <dd>{{ settings.legal_filing_date }}</dd>
-        </div>
-      {% elsif settings.founding_date != blank %}
-        <div>
-          <dt>{{ 'about.fact_founded' | t }}</dt>
-          <dd>{{ settings.founding_date }}</dd>
-        </div>
-      {% endif %}
-
-      {% if settings.legal_registered_agent != blank %}
-        <div>
-          <dt>{{ 'about.fact_agent' | t }}</dt>
-          <dd>{{ settings.legal_registered_agent }}</dd>
-        </div>
-      {% endif %}
-
-      {% if settings.legal_registered_office_street != blank %}
-        <div>
-          <dt>{{ 'about.fact_office' | t }}</dt>
-          <dd>
-            {{ settings.legal_registered_office_street }}<br>
-            {{ settings.legal_registered_office_city }}, {{ settings.legal_registered_office_region }} {{ settings.legal_registered_office_postal }}<br>
-            {{ settings.legal_registered_office_country_name | default: settings.legal_registered_office_country }}
-          </dd>
-        </div>
-      {% endif %}
-
-      <div>
-        <dt>{{ 'about.fact_contact' | t }}</dt>
-        <dd>
-          <a href="mailto:{{ settings.contact_email | default: 'info@mavelania.com' | escape }}">
-            {{ settings.contact_email | default: 'info@mavelania.com' }}
-          </a>
-        </dd>
-      </div>
-    </dl>
-
-    {% if settings.legal_registered_office_street != blank %}
-      <p class="mv-about-note">{{ 'about.office_note' | t }}</p>
-    {% endif %}
-
-    <p class="mv-about-note">
-      {{ 'about.registry_note' | t }}
-      <a href="https://wyobiz.wyo.gov/Business/FilingSearch.aspx" target="_blank" rel="noopener noreferrer">{{ 'about.registry_link' | t }}</a>
-    </p>
-
-    {% if page.content != blank %}
-      <div class="rte mv-about-extra">{{ page.content }}</div>
-    {% endif %}
+    {%- if page.content != blank -%}
+      <div class="rte ms-ab__extra">{{ page.content }}</div>
+    {%- endif -%}
   </section>
 </article>
 

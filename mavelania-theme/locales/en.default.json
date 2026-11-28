@@ -369,7 +369,13 @@
     "office_note": "This is the company’s registered office address for legal correspondence. It is not a shop or a collection point — orders are shipped, and enquiries are handled by email.",
     "brand_title": "Crafted with Intention. Made Personal.",
     "statement_title": "Our statement",
-    "make_body_new": "Bags, wallets and card holders, with phone cases and small accessories alongside — handmade from genuine leather, and every piece can be personalized."
+    "make_body_new": "Bags, wallets and card holders, with phone cases and small accessories alongside — handmade from genuine leather, and every piece can be personalized.",
+    "cta_shop": "Shop the collection",
+    "fact_leather": "Genuine leather",
+    "fact_hand": "Made by hand",
+    "fact_personal": "Personalized for you",
+    "film_hero_label": "The Valeria bag carried through the city",
+    "registry_note_short": "These details can be checked in the public business register:"
   },
   "contact": {
     "eyebrow": "Mavelania",

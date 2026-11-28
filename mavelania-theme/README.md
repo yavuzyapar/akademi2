@@ -104,7 +104,7 @@ bu bölüm görünmez; Margaux, Everett, Soren ve Heart'ta yalnızca doğru foto
 - **Videolar kendiliğinden başlar,** durdurma düğmesi yoktur (sessiz oynarlar; telefon pil tasarrufu
   modunda bekletirse ilk dokunuşta başlar).
 - **Valeria ürün sayfası:** `film-valeria` kutu açılışıyla başlar.
-- **Hakkımızda:** I `film-atelier` (dikiş yakın çekimi; parmakla deriye dokunma sahnesi çıkarıldı), II `film-isadora`, III `film-amelie`.
+- **Hakkımızda (baştan yapıldı):** açılışta yazılar ve `film-about-valeria` (Valeria ile şehirde yürüyüş), büyük bir alıntı, üç ilke (I `film-atelier`, II `film-about-tote`, III `film-personalize`), e-posta ile kişiselleştirme, ne yaptığımız, şirket bilgileri kartı.
 - **Tek liste:** hangi ürünün hangi video ve fotoğrafları gösterdiği `snippets/film-name.liquid`
   dosyasındadır (`video|kısa ad|fotoğraf sayısı`). Yeni medya eklemek için dosyayı `assets/` içine
   koyup bu listeye satır eklemek yeterlidir.
@@ -140,6 +140,11 @@ hayatta taşınan çantalar; kart, para ya da yazı yok), ikonlu üç adım, ve 
 yazar, renk seçer (gümüş, altın, şeffaf, siyah, kırmızı; mağazadaki gerçek seçenekler) ve metni deri bir yüzeyde görür.
 Önizlemenin altında, deride sonucun farklı görüneceği açıkça yazar. Sonra e-posta ile özel istek bölümü ve
 kişiselleştirilebilen ürünler gelir.
+
+## Telefonun üst kenarı
+
+Tarayıcı çubuğu başlık rengine boyanır (`theme-color` #f6f1e7) ve sayfanın arkası aynı renktir; iPhone'da sayfa en
+üstte esneyip arkasındaki boşluğu göstermez. Böylece kaydırırken başlığın üstünde açık renkli bir şerit kalmaz.
 
 ## İletişim formu
 
