@@ -1,0 +1,44 @@
+{%- comment -%}
+  Alt text for a product image, always naming the product.
+
+  Uses the alt written in the Shopify admin when it already names the
+  product; otherwise builds one from the product title, the colour of the
+  variant the image belongs to (or the admin alt when it is just a colour)
+  and the view number.
+
+  Params: product, media (a media or image object), index (1-based, optional)
+  Usage:  {%- capture alt -%}{% render 'media-alt', product: product, media: media, index: forloop.index %}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign ma_title = product.title | strip
+  assign ma_admin = media.alt | strip
+  assign ma_admin_down = ma_admin | downcase
+  assign ma_title_down = ma_title | downcase
+  if ma_admin != blank and ma_admin_down contains ma_title_down
+    echo ma_admin
+  else
+    assign ma_colour = ''
+    assign ma_id = media.id
+    if media.preview_image
+      assign ma_id = media.preview_image.id
+    endif
+    for v in product.variants
+      if v.featured_media.preview_image.id == ma_id or v.image.id == ma_id
+        assign ma_colour = v.option1
+        break
+      endif
+    endfor
+    if ma_colour == blank and ma_admin != blank
+      assign ma_colour = ma_admin
+    endif
+    assign ma_out = ma_title
+    if ma_colour != blank and ma_colour != 'Default Title'
+      assign ma_out = ma_out | append: ' – ' | append: ma_colour
+    endif
+    assign ma_out = ma_out | append: ', genuine leather'
+    if index > 1
+      assign ma_out = ma_out | append: ' – view ' | append: index
+    endif
+    echo ma_out
+  endif
+-%}

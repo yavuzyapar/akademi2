@@ -144,6 +144,15 @@ hazırlanır); en altta iletişim formu. Ürün listesi ve canlı önizleme kald
 Tarayıcı çubuğu başlık rengine boyanır (`theme-color` #f6f1e7) ve sayfanın arkası aynı renktir; iPhone'da sayfa en
 üstte esneyip arkasındaki boşluğu göstermez. Böylece kaydırırken başlığın üstünde açık renkli bir şerit kalmaz.
 
+## Ürün görselleri ve sıralama
+
+- **Alt metin:** her ürün görseli ürün adını taşır (`snippets/media-alt.liquid`): yönetim panelinde ürün adını içeren bir
+  alt metin varsa o kullanılır; yoksa "Ürün adı – Renk, genuine leather – view N" üretilir.
+- **Tükenmiş ürünler** koleksiyonlarda, aramada ve benzer ürünlerde en sona alınır; ana sayfa bölümlerinde yalnızca
+  stoktaki ürünler gösterilir (yer kalırsa tükenmişler en sonda).
+- **Tekrar yok:** ana sayfada bir ürün yalnızca bir bölümde görünür; Cüzdanlar bölümü kartlıkları Kartlıklar bölümüne
+  bırakır. Ürün galerisinde aynı dosya iki kez yüklenmişse bir kez gösterilir (bir renk seçeneğine bağlıysa korunur).
+
 ## İletişim formu
 
 Ana sayfanın sonunda ve İletişim sayfasında aynı "Write to us" kartı vardır (`snippets/contact-card.liquid`):

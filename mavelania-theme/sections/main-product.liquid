@@ -73,25 +73,54 @@
     <div class="mv-product-gallery">
       <div class="mv-product-main-media">
         {% if product.featured_media %}
-          {{ product.featured_media | image_url: width: 1600 | image_tag: loading: 'eager', widths: '480,720,960,1200,1600', sizes: '(max-width: 900px) 100vw, 58vw', alt: product.title }}
+          {%- capture main_alt -%}{% render 'media-alt', product: product, media: product.featured_media, index: 1 %}{%- endcapture -%}
+          {{ product.featured_media | image_url: width: 1600 | image_tag: loading: 'eager', widths: '480,720,960,1200,1600', sizes: '(max-width: 900px) 100vw, 58vw', alt: main_alt }}
         {% endif %}
       </div>
 
       {% if product.media.size > 1 %}
         <div class="mv-product-thumbs">
+          {%- comment -%}
+            A photograph uploaded twice (same file name, same size) is shown
+            once, unless a colour option points at it.
+          {%- endcomment -%}
+          {%- assign seen_media = '|' -%}
+          {%- assign variant_media = '|' -%}
+          {%- for v in product.variants -%}{%- if v.featured_media -%}{%- assign variant_media = variant_media | append: v.featured_media.id | append: '|' -%}{%- endif -%}{%- endfor -%}
+          {%- assign shown_index = 0 -%}
           {% for media in product.media %}
+            {%- liquid
+              assign m_file = media.preview_image.src | split: '?' | first | split: '/' | last
+              assign m_ext = m_file | split: '.' | last
+              assign m_stem = m_file | remove_last: m_ext | remove_last: '.'
+              assign m_last = m_stem | split: '_' | last
+              assign m_dashes = m_last | split: '-' | size
+              if m_last.size == 36 and m_dashes == 5
+                assign m_stem = m_stem | remove_last: m_last | remove_last: '_'
+              endif
+              assign m_key = '|' | append: m_stem | append: '@' | append: media.preview_image.width | append: 'x' | append: media.preview_image.height | append: '|'
+              assign m_mid = '|' | append: media.id | append: '|'
+              unless variant_media contains m_mid
+                if seen_media contains m_key
+                  continue
+                endif
+              endunless
+              assign seen_media = seen_media | append: m_key
+              assign shown_index = shown_index | plus: 1
+            -%}
+            {%- capture thumb_alt -%}{% render 'media-alt', product: product, media: media, index: shown_index %}{%- endcapture -%}
             <button
               type="button"
               data-media-id="{{ media.id }}"
               data-image-id="{{ media.preview_image.id }}"
               data-media-src="{{ media | image_url: width: 1600 }}"
               data-media-srcset="{{ media | image_url: width: 480 }} 480w, {{ media | image_url: width: 720 }} 720w, {{ media | image_url: width: 960 }} 960w, {{ media | image_url: width: 1200 }} 1200w, {{ media | image_url: width: 1600 }} 1600w"
-              data-media-alt="{{ media.alt | default: product.title | escape }}"
+              data-media-alt="{{ thumb_alt | strip | escape }}"
               data-media-group="{{ media.alt | downcase | escape }}"
-              aria-label="{{ 'products.show_image' | t: index: forloop.index | escape }}"
+              aria-label="{{ 'products.show_image' | t: index: shown_index | escape }}"
               {% if media.id == product.featured_media.id %}aria-current="true"{% endif %}
             >
-              {{ media | image_url: width: 220 | image_tag: loading: 'lazy', alt: media.alt | default: product.title }}
+              {{ media | image_url: width: 220 | image_tag: loading: 'lazy', alt: thumb_alt | strip }}
             </button>
           {% endfor %}
         </div>
@@ -301,13 +330,15 @@
       <div class="ms-carousel" data-carousel>
         <div class="ms-carousel__track" data-carousel-track>
         {% assign related_count = 0 %}
-        {% for related_product in related_collection.products limit: 9 %}
-          {% unless related_product.id == product.id %}
+        {%- for pass in (1..2) -%}
+          {% for related_product in related_collection.products limit: 50 %}
+            {%- if related_product.id == product.id or related_count >= 8 -%}{%- continue -%}{%- endif -%}
+            {%- if pass == 1 and related_product.available == false -%}{%- continue -%}{%- endif -%}
+            {%- if pass == 2 and related_product.available -%}{%- continue -%}{%- endif -%}
             {% render 'product-card', product: related_product, heading: 'h3' %}
             {% assign related_count = related_count | plus: 1 %}
-            {% if related_count == 8 %}{% break %}{% endif %}
-          {% endunless %}
-        {% endfor %}
+          {% endfor %}
+        {%- endfor -%}
         </div>
         <button class="ms-carousel__arrow ms-carousel__arrow--prev" type="button" data-carousel-prev aria-label="{{ 'general.previous' | t | escape }}">{% render 'icon', name: 'arrow-left' %}</button>
         <button class="ms-carousel__arrow ms-carousel__arrow--next" type="button" data-carousel-next aria-label="{{ 'general.next' | t | escape }}">{% render 'icon', name: 'arrow-right' %}</button>

@@ -10,7 +10,12 @@
     {% else %}
       {% paginate search.results by 24 %}
         <div class="ms-grid ms-grid--collection">
+          {%- for pass in (1..2) -%}
           {% for item in search.results %}
+            {%- if item.object_type == 'product' -%}
+              {%- if pass == 1 and item.available == false -%}{%- continue -%}{%- endif -%}
+              {%- if pass == 2 and item.available -%}{%- continue -%}{%- endif -%}
+            {%- elsif pass == 2 -%}{%- continue -%}{%- endif -%}
             {% if item.object_type == 'product' %}
               {% render 'product-card', product: item, heading: 'h2' %}
             {% else %}
@@ -22,6 +27,7 @@
               </article>
             {% endif %}
           {% endfor %}
+          {%- endfor -%}
         </div>
         {% if paginate.pages > 1 %}
           <nav class="mv-pagination" aria-label="{{ 'search.title' | t | escape }}">{{ paginate | default_pagination }}</nav>

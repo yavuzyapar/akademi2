@@ -150,14 +150,21 @@
   {% endif %}
 
   {% paginate collection.products by section.settings.products_per_page %}
+    {%- comment -%} Pieces in stock first, sold-out pieces after them, each group in the chosen order. {%- endcomment -%}
     <div class="ms-grid ms-grid--collection">
-      {% for product in collection.products %}
-        {%- if forloop.index <= 4 -%}
-          {% render 'product-card', product: product, heading: 'h2', within: collection, eager: true %}
-        {%- else -%}
-          {% render 'product-card', product: product, heading: 'h2', within: collection %}
-        {%- endif -%}
-      {% endfor %}
+      {%- assign grid_index = 0 -%}
+      {%- for pass in (1..2) -%}
+        {% for product in collection.products %}
+          {%- if pass == 1 and product.available == false -%}{%- continue -%}{%- endif -%}
+          {%- if pass == 2 and product.available -%}{%- continue -%}{%- endif -%}
+          {%- assign grid_index = grid_index | plus: 1 -%}
+          {%- if grid_index <= 4 -%}
+            {% render 'product-card', product: product, heading: 'h2', within: collection, eager: true %}
+          {%- else -%}
+            {% render 'product-card', product: product, heading: 'h2', within: collection %}
+          {%- endif -%}
+        {% endfor %}
+      {%- endfor -%}
     </div>
     {% if paginate.pages > 1 %}
       <nav class="mv-pagination" aria-label="{{ 'collections.pagination' | t | escape }}">
@@ -202,5 +209,5 @@
 })();
 </script>
 {% schema %}
-{"name":"Collection products","settings":[{"type":"range","id":"products_per_page","min":4,"max":36,"step":4,"default":12,"label":"Products per page"}]}
+{"name":"Collection products","settings":[{"type":"range","id":"products_per_page","min":12,"max":48,"step":4,"default":48,"label":"Products per page","info":"Sold-out pieces are listed after the pieces in stock on each page; keep this high so they come last in the whole collection."}]}
 {% endschema %}

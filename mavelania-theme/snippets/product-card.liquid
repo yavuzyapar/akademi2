@@ -67,20 +67,28 @@
     assign card_look = 'look-' | append: card_media[1] | append: '-1.webp'
   endif
   assign fav_price = product.price | money
+  capture card_alt
+    render 'media-alt', product: product, media: product.featured_image, index: 1
+  endcapture
+  assign card_alt = card_alt | strip
+  capture card_alt2
+    render 'media-alt', product: product, media: second_image, index: 2
+  endcapture
+  assign card_alt2 = card_alt2 | strip
 -%}
 <article class="ms-card{% unless product.available %} is-sold-out{% endunless %}" data-product-card>
   <div class="ms-card__media">
     <a class="ms-card__image" href="{{ card_url }}" tabindex="-1" aria-hidden="true" data-card-link>
       {%- if product.featured_image -%}
         {%- if eager -%}
-          {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'eager', widths: '240,360,480,640,900', sizes: img_sizes, alt: '', class: 'ms-card__img' }}
+          {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'eager', widths: '240,360,480,640,900', sizes: img_sizes, alt: card_alt, class: 'ms-card__img' }}
         {%- else -%}
-          {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '240,360,480,640,900', sizes: img_sizes, alt: '', class: 'ms-card__img' }}
+          {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '240,360,480,640,900', sizes: img_sizes, alt: card_alt, class: 'ms-card__img' }}
         {%- endif -%}
         {%- if card_look != blank -%}
-          <img class="ms-card__img ms-card__img--hover ms-card__img--look" src="{{ card_look | asset_url }}" alt="" width="900" height="900" loading="lazy" decoding="async">
+          <img class="ms-card__img ms-card__img--hover ms-card__img--look" src="{{ card_look | asset_url }}" alt="{{ 'film.look_label' | t: n: 1, title: product.title | escape }}" width="900" height="900" loading="lazy" decoding="async">
         {%- elsif second_image -%}
-          {{ second_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '240,360,480,640,900', sizes: img_sizes, alt: '', class: 'ms-card__img ms-card__img--hover' }}
+          {{ second_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '240,360,480,640,900', sizes: img_sizes, alt: card_alt2, class: 'ms-card__img ms-card__img--hover' }}
         {%- endif -%}
       {%- endif -%}
     </a>
