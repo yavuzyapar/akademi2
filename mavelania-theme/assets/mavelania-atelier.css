@@ -525,3 +525,29 @@ body .ms-contact__card { background: var(--at-bg) !important; }
 .ms-prefooter .ms-trust .ms-icon { color: var(--mv-cognac-ink) !important; }
 .ms-prefooter .ms-trust strong { font-family: var(--ms-serif) !important; font-weight: 800 !important; font-size: 1.1rem !important; text-transform: uppercase; }
 .ms-chapters .ms-open__title, .ms-chapters .ms-open__text { text-shadow: 0 2px 18px rgba(20, 20, 14, .45); }
+
+/* ── 14 Mobile menu in the workshop look ────────────────────────────────── */
+nav.mv-mobile-menu { background: var(--mv-cream) !important; color: var(--mv-ink) !important; font-family: var(--ms-sans) !important; }
+nav.mv-mobile-menu .mv-mobile-menu-head { align-items: center !important; padding-bottom: 14px !important; border-bottom: 1px solid var(--mv-ink) !important; }
+nav.mv-mobile-menu .mv-mobile-menu-head a { color: var(--mv-ink) !important; font: 600 11.5px/1 var(--ms-mono) !important; letter-spacing: .16em !important; text-transform: uppercase !important; }
+nav.mv-mobile-menu .mv-mobile-menu-close { display: grid !important; place-items: center !important; width: 40px !important; height: 40px !important; border: 1px solid var(--mv-ink) !important; border-radius: 0 !important; background: transparent !important; color: var(--mv-ink) !important; font: 400 26px/1 var(--ms-sans) !important; }
+nav.mv-mobile-menu .mv-mobile-menu-search { margin-top: 16px !important; border: 1px solid var(--mv-ink) !important; border-radius: 0 !important; background: #f1efe8 !important; }
+nav.mv-mobile-menu .mv-mobile-menu-search input { padding-inline: 12px !important; border: 0 !important; background: transparent !important; color: var(--mv-ink) !important; font: 500 13px/1.2 var(--ms-mono) !important; letter-spacing: .08em !important; }
+nav.mv-mobile-menu .mv-mobile-menu-search input::placeholder { color: var(--tone-muted) !important; text-transform: uppercase; }
+nav.mv-mobile-menu .mv-mobile-menu-search button { color: var(--mv-ink) !important; }
+nav.mv-mobile-menu .mv-mobile-menu-space { display: block !important; height: auto !important; margin: 22px 0 6px !important; color: var(--tone-muted); font: 500 10.5px/1 var(--ms-mono); letter-spacing: .16em; text-transform: uppercase; }
+nav.mv-mobile-menu .mv-mobile-menu-space::before { content: "Menu"; }
+nav.mv-mobile-menu .mv-mobile-menu-links a { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; min-height: 0 !important; margin: 0 !important; padding: 10px 0 8px !important; border-bottom: 1px solid var(--mv-ink) !important; color: var(--mv-ink) !important; font: 800 clamp(1.9rem, 8.4vw, 2.6rem)/.95 var(--ms-serif) !important; letter-spacing: 0 !important; text-transform: uppercase !important; }
+nav.mv-mobile-menu .mv-mobile-menu-links a span:last-child { font: 400 22px/1 var(--ms-sans) !important; }
+nav.mv-mobile-menu .mv-mobile-menu-links a.mv-mobile-menu-sub { padding: 9px 0 9px 18px !important; border-bottom: 1px solid var(--tone-line) !important; color: var(--tone-soft) !important; font: 600 12.5px/1.2 var(--ms-mono) !important; letter-spacing: .14em !important; }
+nav.mv-mobile-menu .mv-mobile-menu-links a.mv-mobile-menu-sub span:first-child::before { content: "— "; color: var(--mv-cognac-ink); }
+nav.mv-mobile-menu .mv-mobile-menu-links a.mv-mobile-menu-sub span:last-child { font-size: 16px !important; }
+nav.mv-mobile-menu .mv-mobile-menu-links a.mv-mobile-menu-sub + a:not(.mv-mobile-menu-sub) { border-top: 1px solid var(--mv-ink) !important; margin-top: -1px !important; }
+nav.mv-mobile-menu .mv-mobile-menu-footer { margin-top: 26px !important; padding: 18px 16px 22px !important; border-top: 0 !important; background: var(--mv-ink) !important; color: var(--mv-cream) !important; }
+nav.mv-mobile-menu .mv-mobile-menu-footer :is(a, button, label) { color: var(--mv-cream) !important; font: 500 11.5px/1.6 var(--ms-mono) !important; letter-spacing: .12em !important; text-transform: uppercase !important; }
+nav.mv-mobile-menu .mv-mobile-menu-footer a[href^="mailto:"] { text-transform: none !important; letter-spacing: .04em !important; }
+nav.mv-mobile-menu .mv-mobile-menu-footer label { color: rgba(227, 224, 213, .6) !important; }
+nav.mv-mobile-menu .mv-mobile-menu-footer select { border: 1px solid rgba(227, 224, 213, .5) !important; border-radius: 0 !important; background: transparent !important; color: var(--mv-cream) !important; font: 500 12px/1.2 var(--ms-mono) !important; }
+nav.mv-mobile-menu .mv-mobile-menu-footer select option { color: var(--mv-ink); }
+nav.mv-mobile-menu .mv-mobile-menu-footer svg { stroke: var(--mv-cream) !important; color: var(--mv-cream) !important; }
+nav.mv-mobile-menu .mv-mobile-menu-footer [data-favorites-count] { display: inline-grid; min-width: 20px; margin-left: 6px; padding: 2px 5px; background: var(--mv-cognac); color: var(--mv-ink); font-weight: 600; text-align: center; }

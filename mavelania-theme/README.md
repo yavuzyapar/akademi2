@@ -303,6 +303,8 @@ altına kadar olan alanı doldurur, gerekirse üstten ve alttan kırpılır
 görsel `assets/home-house-atelier.webp` (atölye tezgâhında bordo süet çanta);
 eski `men-leather-briefcase-model.webp` dosyası temada duruyor, kullanılmıyor.
 
+Telefondaki menü (sol üstteki üç çizgi) de aynı dilde: taş zemin, büyük harfli başlıklar, kategoriler mono yazıyla girintili, altta koyu zeytin bantta ülke seçimi, giriş, favoriler, SSS ve e-posta (`assets/mavelania-atelier.css`, bölüm 14).
+
 ## SEO
 
 Her sayfa tek bir başlık, açıklama ve canonical adres üretir; aynı değerler
