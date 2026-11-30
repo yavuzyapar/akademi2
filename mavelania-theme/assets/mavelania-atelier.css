@@ -243,37 +243,38 @@ body:not([data-page="home"]) .ms-footer h3 { font-family: var(--ms-mono) !import
    ─ deep      #4f0f1a  hover, the darkest bands
    ─ cognac    #c46a2b  eyebrows, numbers, badges, small marks
    ─ gold      #e7b866  marks on oxblood
-   ─ cream     #f6eee2  the ground;  paper #ecdfcc  the second ground
+   ─ sand      #f1dfc1  the ground;  camel #ead3b0  the second ground
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   --mv-oxblood: #7a1f2b;
   --mv-oxblood-deep: #4f0f1a;
   --mv-cognac: #c46a2b;
+  --mv-cognac-ink: #a14e1a;
   --mv-gold: #e7b866;
-  --mv-cream: #f6eee2;
-  --mv-paper: #ecdfcc;
+  --mv-cream: #f1dfc1;
+  --mv-paper: #ead3b0;
   --mv-ink: #1c0f0d;
 
   --tone-bg: var(--mv-cream);
   --tone-band: var(--mv-paper);
-  --tone-surface: #fffaf2;
-  --tone-paper: #fffaf2;
+  --tone-surface: #fbf2e3;
+  --tone-paper: #fbf2e3;
   --tone-header: var(--mv-cream);
   --tone-ink: var(--mv-ink);
-  --tone-soft: #4a3530;
-  --tone-muted: #6e5a50;
-  --tone-line: rgba(28, 15, 13, .14);
+  --tone-soft: #43302a;
+  --tone-muted: #5e4a3f;
+  --tone-line: rgba(28, 15, 13, .18);
   --tone-accent: var(--mv-cognac);
   --tone-seam: rgba(122, 31, 43, .45);
   --tone-sale: var(--mv-oxblood);
 
   --ms-bg: var(--mv-cream);
-  --ms-surface: #fffaf2;
+  --ms-surface: #fbf2e3;
   --ms-tint: var(--mv-paper);
   --ms-ink: var(--mv-ink);
-  --ms-ink-soft: #4a3530;
-  --ms-muted: #6e5a50;
-  --ms-line: rgba(28, 15, 13, .14);
+  --ms-ink-soft: #43302a;
+  --ms-muted: #5e4a3f;
+  --ms-line: rgba(28, 15, 13, .18);
   --ms-leather: var(--mv-cognac);
   --ms-accent: var(--mv-cognac);
   --ms-espresso: var(--mv-ink);
@@ -282,16 +283,16 @@ body:not([data-page="home"]) .ms-footer h3 { font-family: var(--ms-mono) !import
   --ms-cta-hover: var(--mv-oxblood-deep);
   --ms-cta-ink: #fff;
   --ms-sale: var(--mv-oxblood);
-  --ms-tag: #fffaf2;
+  --ms-tag: #fbf2e3;
   --ms-seam: rgba(122, 31, 43, .4);
 
   --at-bg: var(--mv-cream);
   --at-surface: var(--mv-paper);
   --at-ink: var(--mv-ink);
-  --at-soft: #4a3530;
-  --at-muted: #6e5a50;
-  --at-rule: #d6c6b0;
-  --at-border: #b9a48a;
+  --at-soft: #43302a;
+  --at-muted: #5e4a3f;
+  --at-rule: #d2b48a;
+  --at-border: #ad8c62;
   --at-band: var(--mv-oxblood);
   --at-band-ink: var(--mv-cream);
   --at-accent: var(--mv-cognac);
@@ -320,7 +321,7 @@ body { background-color: var(--mv-cream) !important; }
 body[data-page="product"] .ms-buyform__now { background: transparent !important; color: var(--mv-ink) !important; }
 
 /* Marks in cognac */
-.ms-eyebrow, .ms-cohero__eyebrow { color: var(--mv-cognac) !important; }
+.ms-eyebrow, .ms-cohero__eyebrow { color: var(--mv-cognac-ink) !important; }
 .ms-chapter__num, .ms-ab__num, .ms-pz__steps b, .ms-chapter__num + * { color: var(--mv-oxblood); }
 :is(.ms-heading, .ms-open__title, .ms-chapter__title, .ms-contact__title, .ms-pzx__title, .ms-ab__title, .ms-ab__h2, .ms-house__title) em { color: var(--mv-oxblood); }
 .ms-badge--sale { background: var(--mv-oxblood) !important; color: #fff !important; }
