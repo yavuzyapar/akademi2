@@ -141,8 +141,10 @@ hazırlanır); en altta iletişim formu. Ürün listesi ve canlı önizleme kald
 
 ## Telefonun üst kenarı
 
-Tarayıcı çubuğu başlık rengine boyanır (`theme-color` #f6f1e7) ve sayfanın arkası aynı renktir; iPhone'da sayfa en
-üstte esneyip arkasındaki boşluğu göstermez. Böylece kaydırırken başlığın üstünde açık renkli bir şerit kalmaz.
+Yeni iPhone Safari sayfayı saat ve pil göstergesinin altına kadar çizer. Başlık yukarıda takılı
+kaldığında üstündeki şerit başlık rengiyle doldurulur; böylece kaydırırken arkadaki sayfa saatin
+arkasında görünmez. Sayfanın en üstünde (başlık henüz takılı değilken) şerit kapalıdır, duyuru
+çubuğu normal görünür (`assets/mavelania-atelier.css`, bölüm 15).
 
 ## Atölye görünümü (`assets/mavelania-atelier.css`)
 

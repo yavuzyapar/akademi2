@@ -551,3 +551,15 @@ nav.mv-mobile-menu .mv-mobile-menu-footer select { border: 1px solid rgba(227, 2
 nav.mv-mobile-menu .mv-mobile-menu-footer select option { color: var(--mv-ink); }
 nav.mv-mobile-menu .mv-mobile-menu-footer svg { stroke: var(--mv-cream) !important; color: var(--mv-cream) !important; }
 nav.mv-mobile-menu .mv-mobile-menu-footer [data-favorites-count] { display: inline-grid; min-width: 20px; margin-left: 6px; padding: 2px 5px; background: var(--mv-cognac); color: var(--mv-ink); font-weight: 600; text-align: center; }
+
+/* ── 15 iPhone: nothing scrolls above the stuck header ─────────────────────
+   Safari on recent iPhones draws the page under the status bar. Once the
+   header is stuck at the top, a strip in the header colour fills the space
+   above it, so the page no longer shows through behind the clock. At the
+   very top of the page (header not yet stuck) the strip is off, so the
+   announcement bar shows as usual. */
+.ms-header-wrap::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: max(120px, calc(env(safe-area-inset-top, 0px) + 60px)); background: var(--mv-cream); opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+.ms-header-wrap:has(.ms-header.is-stuck)::before { opacity: 1; }
+@supports (padding-top: env(safe-area-inset-top)) {
+  .ms-header-wrap:has(.ms-header.is-stuck) .ms-header { padding-top: env(safe-area-inset-top, 0px); }
+}
