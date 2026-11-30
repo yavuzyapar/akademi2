@@ -152,6 +152,13 @@ Ana sayfa dışındaki tüm sayfalarda düzen: sıcak parşömen zemin, keskin k
 bantlar; koleksiyon sayfası bölünmüş başlıkla açılır (solda fotoğraf, sağda büyük başlık); ürün sayfasında büyük
 başlık, kare renk seçicileri, çizgili açılır bölümler. Logo ve el yazısı "Mavelania" olduğu gibi kalır.
 
+## İmza renkleri
+
+Sitenin tamamı tek bir akılda kalıcı palet kullanır (`assets/mavelania-atelier.css`, bölüm 8):
+**bordo / oxblood #7a1f2b** (düğmeler, duyuru çubuğu, kayan şerit, koyu bantlar), **koyu bordo #4f0f1a** (üzerine gelince),
+**konyak #c46a2b** (etiketler, numaralar), **altın #e7b866** (bordo üzerindeki işaretler), **krem #f6eee2** zemin,
+**kağıt #ecdfcc** ikinci zemin, **mürekkep #1c0f0d** yazı. Renkleri değiştirmek için yalnızca bu değişkenleri düzenlemek yeter.
+
 ## Ürün görselleri ve sıralama
 
 - **Alt metin:** her ürün görseli ürün adını taşır (`snippets/media-alt.liquid`): yönetim panelinde ürün adını içeren bir

@@ -94,7 +94,7 @@ body:not([data-page="home"]) :is(.ms-film, .ms-card, .ms-card__media, .ms-pstory
 
 /* buttons: solid espresso, square, capitals */
 body:not([data-page="home"]) main .ms-button { min-height: 48px; border-radius: 0; font-size: 12.5px; }
-body:not([data-page="home"]) main .ms-button--primary { border-color: var(--at-ink); background: var(--at-ink); color: var(--at-bg); }
+body:not([data-page="home"]) main .ms-button--primary { border-color: var(--mv-oxblood); background: var(--mv-oxblood); color: #fff; }
 body:not([data-page="home"]) main .ms-button--primary:hover { border-color: var(--at-accent); background: var(--at-accent); color: #fff; }
 body:not([data-page="home"]) main .ms-button--outline { border: 1px solid var(--at-ink); background: transparent; color: var(--at-ink); }
 body:not([data-page="home"]) main .ms-button--outline:hover { background: var(--at-ink); color: var(--at-bg); }
@@ -170,11 +170,12 @@ body[data-page="product"] .ms-recent .ms-heading { font-size: clamp(2rem, 3.4vw,
 body[data-page="product"] .ms-buyform__add,
 body[data-page="product"] .mv-mobile-buybar .ms-button--cta,
 body[data-page="product"] .ms-stickybar .ms-button,
-body[data-page="product"] .ms-bundle .ms-button { border-color: var(--at-ink) !important; background: var(--at-ink) !important; color: var(--at-bg) !important; }
+body[data-page="product"] .ms-bundle .ms-button { border-color: var(--mv-oxblood) !important; background: var(--mv-oxblood) !important; color: #fff !important; }
 body[data-page="product"] .ms-buyform__now { border: 1px solid var(--at-ink) !important; background: transparent !important; color: var(--at-ink) !important; }
-body[data-page="product"] :is(.ms-buyform__add, .ms-buyform__now):hover { border-color: var(--at-accent) !important; background: var(--at-accent) !important; color: #fff !important; }
+body[data-page="product"] .ms-buyform__add:hover { border-color: var(--mv-oxblood-deep) !important; background: var(--mv-oxblood-deep) !important; color: #fff !important; }
+body[data-page="product"] .ms-buyform__now:hover { background: var(--mv-ink) !important; color: var(--mv-cream) !important; }
 
-body[data-page="product"] [data-mobile-add] { border-radius: 0 !important; background: var(--at-ink) !important; color: var(--at-bg) !important; box-shadow: none !important; font-family: var(--ms-sans); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+body[data-page="product"] [data-mobile-add] { border-radius: 0 !important; background: var(--mv-oxblood) !important; color: #fff !important; box-shadow: none !important; font-family: var(--ms-sans); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 body:not([data-page="home"]) .ms-button--cta { box-shadow: none !important; }
 
 /* ── 6 Personalize, About, Contact: a dark espresso band where there is one ─ */
@@ -233,3 +234,123 @@ body:not([data-page="home"]) .ms-footer h3 { font-family: var(--ms-mono) !import
   .mv-product-more__tile:hover img { transform: scale(1.03); }
   body:not([data-page="home"]) .mv-product-more__tile { border-radius: 0; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   8 Signature palette (every page)
+   One colour to remember: Mavelania oxblood, the deep red of the bordeaux
+   bags. Cognac for marks and numbers, a warm cream ground, near-black ink.
+   ─ oxblood   #7a1f2b  buttons, bands, the announcement bar, the ribbon
+   ─ deep      #4f0f1a  hover, the darkest bands
+   ─ cognac    #c46a2b  eyebrows, numbers, badges, small marks
+   ─ gold      #e7b866  marks on oxblood
+   ─ cream     #f6eee2  the ground;  paper #ecdfcc  the second ground
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --mv-oxblood: #7a1f2b;
+  --mv-oxblood-deep: #4f0f1a;
+  --mv-cognac: #c46a2b;
+  --mv-gold: #e7b866;
+  --mv-cream: #f6eee2;
+  --mv-paper: #ecdfcc;
+  --mv-ink: #1c0f0d;
+
+  --tone-bg: var(--mv-cream);
+  --tone-band: var(--mv-paper);
+  --tone-surface: #fffaf2;
+  --tone-paper: #fffaf2;
+  --tone-header: var(--mv-cream);
+  --tone-ink: var(--mv-ink);
+  --tone-soft: #4a3530;
+  --tone-muted: #6e5a50;
+  --tone-line: rgba(28, 15, 13, .14);
+  --tone-accent: var(--mv-cognac);
+  --tone-seam: rgba(122, 31, 43, .45);
+  --tone-sale: var(--mv-oxblood);
+
+  --ms-bg: var(--mv-cream);
+  --ms-surface: #fffaf2;
+  --ms-tint: var(--mv-paper);
+  --ms-ink: var(--mv-ink);
+  --ms-ink-soft: #4a3530;
+  --ms-muted: #6e5a50;
+  --ms-line: rgba(28, 15, 13, .14);
+  --ms-leather: var(--mv-cognac);
+  --ms-accent: var(--mv-cognac);
+  --ms-espresso: var(--mv-ink);
+  --ms-burgundy: var(--mv-oxblood);
+  --ms-cta: var(--mv-oxblood);
+  --ms-cta-hover: var(--mv-oxblood-deep);
+  --ms-cta-ink: #fff;
+  --ms-sale: var(--mv-oxblood);
+  --ms-tag: #fffaf2;
+  --ms-seam: rgba(122, 31, 43, .4);
+
+  --at-bg: var(--mv-cream);
+  --at-surface: var(--mv-paper);
+  --at-ink: var(--mv-ink);
+  --at-soft: #4a3530;
+  --at-muted: #6e5a50;
+  --at-rule: #d6c6b0;
+  --at-border: #b9a48a;
+  --at-band: var(--mv-oxblood);
+  --at-band-ink: var(--mv-cream);
+  --at-accent: var(--mv-cognac);
+}
+html { background-color: var(--mv-cream); }
+body { background-color: var(--mv-cream) !important; }
+
+/* Announcement bar and ribbon: the oxblood signature at the top of every page */
+.ms-topbar, .mv-announcement { background: var(--mv-oxblood) !important; color: var(--mv-cream) !important; }
+.ms-topbar a, .ms-topbar .ms-icon { color: var(--mv-cream) !important; }
+.ms-ribbon { background: var(--mv-oxblood) !important; color: var(--mv-cream) !important; }
+.ms-ribbon::before { background: linear-gradient(90deg, var(--mv-oxblood), rgba(122, 31, 43, 0)) !important; }
+.ms-ribbon::after { background: linear-gradient(270deg, var(--mv-oxblood), rgba(122, 31, 43, 0)) !important; }
+.ms-ribbon__track { border-block-color: rgba(231, 184, 102, .35) !important; }
+.ms-ribbon__list li, .ms-ribbon__list li span { color: var(--mv-cream) !important; }
+.ms-ribbon .ms-icon, .ms-ribbon__list li::after { color: var(--mv-gold) !important; }
+
+/* Primary actions in oxblood, everywhere */
+.ms-button--primary, .ms-button--cta, .ms-buyform__add, [data-mobile-add], .ms-drawer .ms-button--primary {
+  border-color: var(--mv-oxblood) !important; background: var(--mv-oxblood) !important; color: #fff !important; box-shadow: none !important;
+}
+.ms-button--primary:hover, .ms-button--cta:hover, .ms-buyform__add:hover, [data-mobile-add]:hover {
+  border-color: var(--mv-oxblood-deep) !important; background: var(--mv-oxblood-deep) !important;
+}
+.ms-button--dark, .ms-buyform__now { border-color: var(--mv-ink) !important; background: var(--mv-ink) !important; color: var(--mv-cream) !important; }
+body[data-page="product"] .ms-buyform__now { background: transparent !important; color: var(--mv-ink) !important; }
+
+/* Marks in cognac */
+.ms-eyebrow, .ms-cohero__eyebrow { color: var(--mv-cognac) !important; }
+.ms-chapter__num, .ms-ab__num, .ms-pz__steps b, .ms-chapter__num + * { color: var(--mv-oxblood); }
+:is(.ms-heading, .ms-open__title, .ms-chapter__title, .ms-contact__title, .ms-pzx__title, .ms-ab__title, .ms-ab__h2, .ms-house__title) em { color: var(--mv-oxblood); }
+.ms-badge--sale { background: var(--mv-oxblood) !important; color: #fff !important; }
+.ms-badge--new { background: var(--mv-gold) !important; color: var(--mv-ink) !important; }
+.ms-cohero__link { border-bottom-color: var(--mv-oxblood) !important; }
+.ms-ab__link, .ms-link { color: var(--mv-oxblood); }
+
+/* Bands: oxblood, with gold marks */
+.ms-pzx, .ms-ab__statement, .ms-pzband__inner, .ms-contact__intro { background: linear-gradient(150deg, var(--mv-oxblood) 0%, var(--mv-oxblood-deep) 100%) !important; }
+.ms-pzx__eyebrow, .ms-pzx__num, .ms-ab__statement .ms-ab__sign, .ms-contact__intro .ms-eyebrow, .ms-pzband__mark,
+.ms-contact__title em, .ms-contact__promises .ms-icon { color: var(--mv-gold) !important; }
+.ms-pzx__col em { color: var(--mv-gold) !important; }
+.ms-pzband .ms-button--primary, .ms-contact__mail { border-color: var(--mv-cream) !important; background: var(--mv-cream) !important; color: var(--mv-oxblood) !important; }
+.ms-pzband .ms-button--primary:hover { background: #fff !important; }
+.ms-contact__intro::after, .ms-pzband__mark { border-color: rgba(231, 184, 102, .5) !important; }
+.ms-pzx__cols, .ms-pzx__col { border-color: rgba(231, 184, 102, .28) !important; }
+
+/* Home chapters: alternating cream and paper, numbers and buttons in oxblood */
+.ms-chapter:nth-of-type(even), .ms-house { background-color: var(--mv-paper) !important; }
+.ms-house .ms-button--outline { border-color: var(--mv-oxblood) !important; color: var(--mv-oxblood) !important; }
+.ms-house .ms-button--outline:hover { background: var(--mv-oxblood) !important; color: #fff !important; }
+
+/* Product cards: price in ink, sale price oxblood */
+.ms-card__price.is-sale .ms-card__price-now { color: var(--mv-oxblood); }
+.ms-card__favorite[aria-pressed="true"] svg, .ms-buybox__favorite[aria-pressed="true"] svg { color: var(--mv-oxblood); fill: var(--mv-oxblood); }
+
+/* Form focus, chips and swatches pick up the signature */
+.ms-contact__chip input:checked + span, .ms-pz__chip input:checked + span { border-color: var(--mv-oxblood) !important; background: var(--mv-oxblood) !important; color: #fff !important; }
+.ms-contact__field input:focus, .ms-contact__field textarea:focus { border-color: var(--mv-oxblood) !important; box-shadow: 0 0 0 3px rgba(122, 31, 43, .14) !important; }
+body[data-page="product"] .mv-product-thumbs button[aria-current="true"] { border-color: var(--mv-oxblood) !important; }
+
+/* Footer: paper ground with an oxblood top rule */
+.ms-footer { border-top: 3px solid var(--mv-oxblood) !important; }
