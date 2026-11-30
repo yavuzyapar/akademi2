@@ -11,13 +11,11 @@
   assign legal_page = pages['company-details']
   assign contact_email = settings.contact_email | default: 'info@mavelania.com'
 -%}
-{%- unless request.page_type == 'index' -%}
-  <div class="ms-prefooter">
-    <div class="ms-wrap">
-      {% render 'trust-strip' %}
-    </div>
+<div class="ms-prefooter">
+  <div class="ms-wrap">
+    {% render 'trust-strip' %}
   </div>
-{%- endunless -%}
+</div>
 
 {%- if section.settings.show_newsletter -%}
   <section class="ms-newsband" aria-labelledby="NewsletterTitle">
@@ -109,10 +107,16 @@
 
   </div>
 
-  <div class="ms-footer__bottom ms-wrap">
-    <span>© {{ 'now' | date: '%Y' }} {{ settings.legal_name | default: 'Mavelania LLC' }}. {{ 'footer.rights_reserved' | t }}</span>
-    <span class="ms-footer__secure">{% render 'icon', name: 'lock' %} {{ 'trust.secure_checkout_short' | t }}</span>
-    {% render 'payment-icons' %}
+  <div class="ms-footer__band">
+    <div class="ms-wrap ms-footer__mark" aria-hidden="true">
+      <span class="ms-footer__mark-dot"></span>
+      <p class="ms-footer__mark-word">{{ shop.name | default: 'Mavelania' }}</p>
+    </div>
+    <div class="ms-footer__bottom ms-wrap">
+      <span>© {{ 'now' | date: '%Y' }} {{ settings.legal_name | default: 'Mavelania LLC' }}. {{ 'footer.rights_reserved' | t }}</span>
+      <span class="ms-footer__secure">{% render 'icon', name: 'lock' %} {{ 'trust.secure_checkout_short' | t }}</span>
+      {% render 'payment-icons' %}
+    </div>
   </div>
 </footer>
 

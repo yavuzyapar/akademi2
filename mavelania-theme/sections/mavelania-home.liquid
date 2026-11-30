@@ -1,20 +1,10 @@
 {%- comment -%}
-  Home page: three chapters, one per signature category.
-
-    I   Bags          cream
-    II  Wallets       coffee
-    III Card holders  green
-
-  The page background glides from one chapter's colour to the next as the
-  visitor scrolls (assets/mavelania-shop.js sets --ms-chapter on <html>;
-  without JS each chapter carries its own colour). Each chapter opens with
-  its collection photograph and a headline, then shows that category's
-  products in the ledger grid.
-
-  After chapter I the leather seal states the house's one promise; after
-  chapter III, personalization by email (reply within 24 hours).
-
-  Prices, stock and colours come from the catalogue; nothing is invented.
+  Home page, in the order of a workshop catalogue:
+    opening film · ribbon · catalogue (every category as one large line) ·
+    featured pieces (a tab per category) · the atelier (dark band) ·
+    personalization (type a name, see it on leather) · deals when any.
+  Prices, stock, colours and the kinds of piece come from the catalogue;
+  nothing is invented.
 {%- endcomment -%}
 {%- liquid
   assign bags = collections['bags']
@@ -71,7 +61,7 @@
       <h1 id="HomeOpenTitle" class="ms-open__title">{{ section.settings.intro_title }}</h1>
       <p class="ms-open__text">{{ section.settings.intro_text }}</p>
       <div class="ms-open__actions">
-        <a class="ms-button ms-button--primary" href="#chapter-bags">{{ 'home.cta_discover' | t }}</a>
+        <a class="ms-button ms-button--primary" href="{{ routes.all_products_collection_url }}">{{ 'home.cta_discover' | t }}</a>
         <a class="ms-button ms-button--outline" href="#bespoke">{% render 'icon', name: 'pen' %} {{ 'home.cta_personalize' | t }}</a>
       </div>
     </div>
@@ -79,182 +69,205 @@
 
   {% render 'ribbon' %}
 
-  {%- comment -%} ── The three chapters ── {%- endcomment -%}
-  {%- assign home_shown = '|' -%}
-  {%- for i in (1..3) -%}
-    {%- liquid
-      assign ch_bare = false
-      assign ch_skip_type = ''
-      case i
-        when 1
-          assign ch_id = 'chapter-bags'
-          assign ch_tone = 'cream'
-          assign ch_num = 'I'
-          assign ch_title = 'navigation.bags' | t
-          assign ch_head = section.settings.bags_title
-          assign ch_text = section.settings.bags_text
-          assign ch_url = bags.url | default: routes.all_products_collection_url
-          assign ch_products = bags.products
-          assign ch_type = ''
-          assign ch_img = 'collection-bag-bordeaux.webp'
-          assign ch_pick = section.settings.bags_image
-          # Bags: no film and no photo beside the words, unless a piece or a
-          # photo is chosen in the theme editor.
-          assign ch_film_handle = section.settings.bags_film_product.handle
-          assign ch_own_film = ''
-          if section.settings.bags_film_product == blank and ch_pick == blank
-            assign ch_bare = true
-          endif
-          assign ch_img_w = 1023
-          assign ch_img_h = 1537
-          assign ch_alt = 'home.cat_bags_alt' | t
-        when 2
-          assign ch_id = 'chapter-wallets'
-          assign ch_tone = 'coffee'
-          assign ch_num = 'II'
-          assign ch_title = 'navigation.wallets_short' | t
-          assign ch_head = section.settings.wallets_title
-          assign ch_text = section.settings.wallets_text
-          assign ch_url = wallets.url | default: routes.all_products_collection_url
-          assign ch_products = wallets.products
-          assign ch_type = ''
-          assign ch_skip_type = 'Card Holder'
-          assign ch_img = 'women-leather-wallet-model.webp'
-          assign ch_pick = section.settings.wallets_image
-          # Wallets: the making of a piece, from the first cut to the street.
-          assign ch_film_handle = section.settings.wallets_film_product.handle | default: ''
-          assign ch_own_film = 'home-wallets'
-          if section.settings.wallets_film_product != blank
-            assign ch_own_film = ''
-          endif
-          assign ch_img_w = 1023
-          assign ch_img_h = 1537
-          assign ch_alt = 'home.cat_wallets_alt' | t
-        else
-          assign ch_id = 'chapter-cards'
-          assign ch_tone = 'green'
-          assign ch_num = 'III'
-          assign ch_title = 'navigation.card_holders' | t
-          assign ch_head = section.settings.cards_title
-          assign ch_text = section.settings.cards_text
-          assign ch_url = cards_url
-          assign ch_products = collections.all.products
-          assign ch_type = 'Card Holder'
-          assign ch_img = 'collection-hero-cardholders.webp'
-          assign ch_pick = section.settings.cards_image
-          assign ch_film_handle = section.settings.cards_film_product.handle | default: 'valeria-leather-shoulder-bag'
-          assign ch_own_film = 'film-valeria'
-          if section.settings.cards_film_product != blank
-            assign ch_own_film = ''
-          endif
-          assign ch_img_w = 1888
-          assign ch_img_h = 833
-          assign ch_alt = 'home.slide_card_alt' | t
-      endcase
-      assign ch_count = 0
-    -%}
-    {%- capture ch_cards -%}
-      {%- for pass in (1..2) -%}
-        {%- for product in ch_products limit: 250 -%}
-          {%- if ch_type != blank and product.type != ch_type -%}{%- continue -%}{%- endif -%}
-          {%- if ch_skip_type != blank and product.type == ch_skip_type -%}{%- continue -%}{%- endif -%}
-          {%- if pass == 1 and product.available == false -%}{%- continue -%}{%- endif -%}
-          {%- if pass == 2 and product.available -%}{%- continue -%}{%- endif -%}
-          {%- assign ch_key = '|' | append: product.handle | append: '|' -%}
-          {%- if home_shown contains ch_key -%}{%- continue -%}{%- endif -%}
-          {%- if ch_count < per_chapter -%}
-            {% render 'product-card', product: product, heading: 'h3' %}
-            {%- assign ch_count = ch_count | plus: 1 -%}
-            {%- assign home_shown = home_shown | append: ch_key -%}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endfor -%}
-    {%- endcapture -%}
-    {%- if ch_count > 0 -%}
-      {%- liquid
-        assign ch_film = ''
-        assign ch_film_product = blank
-        if section.settings.chapter_films and ch_pick == blank
-          assign ch_film_product = all_products[ch_film_handle]
-          if ch_own_film != blank
-            # The chapter's own calm film (assets/home-*.mp4): one scene of
-            # the piece, no cuts between people.
-            assign ch_film = ch_own_film
-          else
-            capture ch_film
-              render 'film-name', handle: ch_film_product.handle
-            endcapture
-            assign ch_film = ch_film | strip | split: '|' | first
-          endif
-        endif
-      -%}
-      <section class="ms-chapter ms-chapter--{{ ch_tone }}{% if i == 2 %} ms-chapter--flip{% endif %}" id="{{ ch_id }}" aria-labelledby="{{ ch_id }}-title" data-chapter="{{ ch_tone }}">
-        <div class="ms-wrap ms-feature{% if ch_film != blank %} ms-feature--film{% elsif ch_bare %} ms-feature--bare{% endif %}">
-          {%- unless ch_bare and ch_film == blank -%}
-          <div class="ms-feature__media">
-            {%- if ch_film != blank -%}
-              {% render 'film', name: ch_film, label: ch_alt, product: ch_film_product %}
-            {%- else -%}
-              <a class="ms-chapter__media" href="{{ ch_url }}" tabindex="-1">
-                {%- if ch_pick != blank -%}
-                  {{ ch_pick | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 1000px) 28vw, 100vw', loading: 'lazy', alt: ch_alt }}
-                {%- else -%}
-                  <img src="{{ ch_img | asset_url }}" alt="{{ ch_alt | escape }}" width="{{ ch_img_w }}" height="{{ ch_img_h }}" loading="lazy" decoding="async">
-                {%- endif -%}
-              </a>
-            {%- endif -%}
-          </div>
-          {%- endunless -%}
-          <header class="ms-feature__head">
-            <div class="ms-feature__title">
-              <p class="ms-chapter__num" aria-hidden="true">{{ ch_num }}</p>
-              <p class="ms-eyebrow">{{ ch_title }}</p>
-              <h2 id="{{ ch_id }}-title" class="ms-chapter__title">{{ ch_head }}</h2>
-            </div>
-            <div class="ms-feature__lede">
-              <p class="ms-chapter__text">{{ ch_text }}</p>
-            </div>
-          </header>
-          <div class="ms-grid ms-grid--chapter ms-feature__grid">{{ ch_cards }}</div>
-          <div class="ms-feature__foot">
-            <a class="ms-button ms-button--primary" href="{{ ch_url }}">{{ 'home.view_all_in' | t: title: ch_title }} {% render 'icon', name: 'arrow-right' %}</a>
-          </div>
-        </div>
-      </section>
-    {%- endif -%}
-  {%- endfor -%}
-
-  {%- comment -%} Personalization in one band (the full version is on the Personalize and About pages) {%- endcomment -%}
+  {%- comment -%}
+    ── Catalogue: every category as one large line, with the kinds of piece
+    inside it (taken from the products themselves) and an arrow.
+  {%- endcomment -%}
   {%- liquid
-    assign hb_pz_url = routes.all_products_collection_url | append: '?view=personalize'
+    assign pz_url = routes.all_products_collection_url | append: '?view=personalize'
     if pages['personalize'] != blank
-      assign hb_pz_url = pages['personalize'].url
+      assign pz_url = pages['personalize'].url
     endif
   -%}
-  <section class="ms-pzband" id="bespoke" aria-labelledby="HomePzTitle" data-chapter="green">
-    <div class="ms-wrap"><div class="ms-pzband__inner">
-      <span class="ms-pzband__mark" aria-hidden="true">M.A.</span>
-      <div class="ms-pzband__copy">
-        <h2 id="HomePzTitle" class="ms-pzband__title">{{ 'home.pz_band_title' | t }}</h2>
-        <p>{{ 'home.pz_band_text' | t }}</p>
-      </div>
-      <a class="ms-button ms-button--primary" href="{{ hb_pz_url }}">{% render 'icon', name: 'pen' %} {{ 'home.cta_personalize' | t }}</a>
-    </div></div>
+  <section class="ms-index" aria-labelledby="HomeIndexTitle">
+    <div class="ms-wrap">
+      <header class="ms-index__head">
+        <h2 id="HomeIndexTitle" class="ms-index__eyebrow">{{ 'home.idx_eyebrow' | t }}</h2>
+        <a class="ms-index__all" href="{{ routes.collections_url | default: '/collections' }}">{{ 'home.idx_all' | t }} {% render 'icon', name: 'arrow-right' %}</a>
+      </header>
+      <ul class="ms-index__list">
+        {%- for i in (1..5) -%}
+          {%- liquid
+            assign ix_skip = ''
+            assign ix_only = ''
+            case i
+              when 1
+                assign ix_title = 'navigation.bags' | t
+                assign ix_url = bags.url | default: routes.all_products_collection_url
+                assign ix_products = bags.products
+              when 2
+                assign ix_title = 'navigation.wallets_short' | t
+                assign ix_url = wallets.url | default: routes.all_products_collection_url
+                assign ix_products = wallets.products
+                assign ix_skip = 'Card Holder'
+              when 3
+                assign ix_title = 'navigation.card_holders' | t
+                assign ix_url = cards_url
+                assign ix_products = collections.all.products
+                assign ix_only = 'Card Holder'
+              when 4
+                assign ix_title = 'navigation.phone_cases' | t
+                assign ix_url = collections['phone-cases'].url
+                assign ix_products = collections['phone-cases'].products
+                assign ix_only = 'Phone Case'
+              else
+                assign ix_title = 'navigation.accessories' | t
+                assign ix_url = collections['accessories'].url
+                assign ix_products = collections['accessories'].products
+            endcase
+            assign ix_types = '|'
+            assign ix_names = ''
+            assign ix_n = 0
+            for product in ix_products limit: 250
+              if ix_skip != blank and product.type == ix_skip
+                continue
+              endif
+              if ix_only != blank and product.type != ix_only
+                continue
+              endif
+              assign ix_n = ix_n | plus: 1
+              if product.type != blank
+                assign ix_key = '|' | append: product.type | append: '|'
+                unless ix_types contains ix_key
+                  assign ix_types = ix_types | append: product.type | append: '|'
+                endunless
+              endif
+              if ix_n <= 3
+                assign ix_short = product.title | remove: 'Leather ' | remove: ' Leather' | split: ' ' | first
+                assign ix_names = ix_names | append: ix_short | append: '|'
+              endif
+            endfor
+            assign ix_list = ix_types | remove_first: '|' | split: '|'
+          -%}
+          {%- if ix_n > 0 and ix_url != blank -%}
+            <li>
+              <a class="ms-index__row" href="{{ ix_url }}">
+                <span class="ms-index__name">{{ ix_title }}</span>
+                <span class="ms-index__kinds">{%- for k in ix_list limit: 4 -%}{{ k | capitalize }}{% unless forloop.last %}<span aria-hidden="true"> · </span>{% endunless %}{%- endfor -%}</span>
+                <span class="ms-index__arrow" aria-hidden="true">{% render 'icon', name: 'arrow-right' %}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
   </section>
 
-  {%- comment -%} ── Also in the shop ── {%- endcomment -%}
-  {%- if collections['phone-cases'].products_count > 0 or collections['accessories'].products_count > 0 -%}
-    <section class="ms-also" aria-labelledby="HomeAlsoTitle" data-chapter="green">
-      <div class="ms-wrap">
-        <h2 id="HomeAlsoTitle" class="ms-also__title">{{ 'home.also_in_shop' | t }}</h2>
-        <div class="ms-also__links">
-          {%- if collections['phone-cases'].products_count > 0 -%}<a href="{{ collections['phone-cases'].url }}">{{ 'navigation.phone_cases' | t }} {% render 'icon', name: 'arrow-right' %}</a>{%- endif -%}
-          {%- if collections['accessories'].products_count > 0 -%}<a href="{{ collections['accessories'].url }}">{{ 'navigation.accessories' | t }} {% render 'icon', name: 'arrow-right' %}</a>{%- endif -%}
-          <a href="{{ routes.all_products_collection_url }}">{{ 'navigation.shop_all' | t }} {% render 'icon', name: 'arrow-right' %}</a>
+  {%- comment -%} ── Featured: one rail, a tab per signature category ── {%- endcomment -%}
+  {%- assign feat_per = section.settings.products_per_chapter | default: 4 | times: 2 -%}
+  <section class="ms-feat" aria-labelledby="HomeFeatTitle">
+    <div class="ms-wrap" data-tabs>
+      <header class="ms-feat__head">
+        <div>
+          <p class="ms-index__eyebrow">{{ 'home.feat_eyebrow' | t }}</p>
+          <h2 id="HomeFeatTitle" class="ms-feat__title">{{ 'home.feat_title' | t }}</h2>
         </div>
+        <div class="ms-feat__tabs" role="tablist" aria-label="{{ 'home.feat_title' | t | escape }}">
+          {%- for i in (1..3) -%}
+            {%- case i -%}
+              {%- when 1 -%}{%- assign ft = 'navigation.bags' | t -%}
+              {%- when 2 -%}{%- assign ft = 'navigation.wallets_short' | t -%}
+              {%- else -%}{%- assign ft = 'navigation.card_holders' | t -%}
+            {%- endcase -%}
+            <button type="button" class="ms-feat__tab" role="tab" id="FeatTab{{ i }}" aria-controls="FeatPanel{{ i }}" aria-selected="{% if i == 1 %}true{% else %}false{% endif %}"{% unless i == 1 %} tabindex="-1"{% endunless %} data-tab>{{ ft }}</button>
+          {%- endfor -%}
+        </div>
+      </header>
+      {%- for i in (1..3) -%}
+        {%- liquid
+          assign f_skip = ''
+          assign f_only = ''
+          case i
+            when 1
+              assign f_products = bags.products
+              assign f_url = bags.url | default: routes.all_products_collection_url
+              assign f_title = 'navigation.bags' | t
+            when 2
+              assign f_products = wallets.products
+              assign f_url = wallets.url | default: routes.all_products_collection_url
+              assign f_title = 'navigation.wallets_short' | t
+              assign f_skip = 'Card Holder'
+            else
+              assign f_products = collections.all.products
+              assign f_url = cards_url
+              assign f_title = 'navigation.card_holders' | t
+              assign f_only = 'Card Holder'
+          endcase
+          assign f_count = 0
+        -%}
+        <div class="ms-feat__panel" id="FeatPanel{{ i }}" role="tabpanel" aria-labelledby="FeatTab{{ i }}" data-tab-panel{% unless i == 1 %} hidden{% endunless %}>
+          <div class="ms-carousel" data-carousel>
+            <div class="ms-carousel__track" data-carousel-track>
+              {%- for pass in (1..2) -%}
+                {%- for product in f_products limit: 250 -%}
+                  {%- if f_only != blank and product.type != f_only -%}{%- continue -%}{%- endif -%}
+                  {%- if f_skip != blank and product.type == f_skip -%}{%- continue -%}{%- endif -%}
+                  {%- if pass == 1 and product.available == false -%}{%- continue -%}{%- endif -%}
+                  {%- if pass == 2 and product.available -%}{%- continue -%}{%- endif -%}
+                  {%- if f_count < feat_per -%}
+                    {% render 'product-card', product: product, heading: 'h3' %}
+                    {%- assign f_count = f_count | plus: 1 -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endfor -%}
+            </div>
+            <button class="ms-carousel__arrow ms-carousel__arrow--prev" type="button" data-carousel-prev aria-label="{{ 'general.previous' | t | escape }}">{% render 'icon', name: 'arrow-left' %}</button>
+            <button class="ms-carousel__arrow ms-carousel__arrow--next" type="button" data-carousel-next aria-label="{{ 'general.next' | t | escape }}">{% render 'icon', name: 'arrow-right' %}</button>
+          </div>
+          <a class="ms-feat__all" href="{{ f_url }}">{{ 'home.view_all_in' | t: title: f_title }} {% render 'icon', name: 'arrow-right' %}</a>
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  {%- comment -%} ── The atelier: a dark band, the photograph and three plain facts ── {%- endcomment -%}
+  <section class="ms-atl" aria-labelledby="HomeAtlTitle">
+    <div class="ms-atl__media">
+      <img src="{{ 'home-house-atelier.webp' | asset_url }}" alt="{{ 'story.image_alt' | t | escape }}" width="1400" height="1400" loading="lazy" decoding="async">
+    </div>
+    <div class="ms-atl__copy">
+      <span class="ms-atl__dot" aria-hidden="true"></span>
+      <p class="ms-badge-tag">{{ 'home.atl_badge' | t }}</p>
+      <h2 id="HomeAtlTitle" class="ms-atl__title">{{ 'home.atl_title' | t }}</h2>
+      <p class="ms-atl__text">{{ 'home.atl_text' | t }}</p>
+      <dl class="ms-atl__facts">
+        <div><dt>{{ 'home.atl_material_label' | t }}</dt><dd>{{ 'home.atl_material' | t }}</dd></div>
+        <div><dt>{{ 'home.atl_made_label' | t }}</dt><dd>{{ 'home.atl_made' | t }}</dd></div>
+        <div><dt>{{ 'home.atl_pz_label' | t }}</dt><dd>{{ 'home.atl_pz' | t }}</dd></div>
+      </dl>
+      {%- assign atl_about = pages['about'] | default: pages['about-us'] -%}
+      {%- if atl_about != blank -%}
+        <a class="ms-button ms-atl__cta" href="{{ atl_about.url }}">{{ 'home.atl_cta' | t }}</a>
+      {%- endif -%}
+    </div>
+  </section>
+
+  {%- comment -%} ── Personalization: type a name, see it on the leather ── {%- endcomment -%}
+  <section class="ms-name" id="bespoke" aria-labelledby="HomeNameTitle">
+    <div class="ms-wrap ms-name__grid" data-pz-try>
+      <div class="ms-name__plate" data-pz-plate data-method="laser">
+        <span class="ms-name__stitch" aria-hidden="true"></span>
+        <span class="ms-name__text" data-pz-text>{{ 'home.nm_sample' | t }}</span>
+        <span class="ms-name__foot" aria-hidden="true">Mavelania · {{ 'home.atl_material' | t }}</span>
       </div>
-    </section>
-  {%- endif -%}
+      <div class="ms-name__copy">
+        <p class="ms-badge-tag">{{ 'home.nm_badge' | t }}</p>
+        <h2 id="HomeNameTitle" class="ms-name__title">{{ 'home.nm_title' | t }}</h2>
+        <p class="ms-name__text-copy">{{ 'home.nm_text' | t }}</p>
+        <label class="ms-name__label" for="HomeNameInput">{{ 'home.nm_label' | t }}</label>
+        <div class="ms-name__field">
+          <input id="HomeNameInput" type="text" maxlength="12" autocomplete="off" placeholder="{{ 'home.nm_sample' | t | escape }}" data-pz-input data-pz-count-src>
+          <span class="ms-name__count" aria-live="polite"><span data-pz-count>0</span>/12</span>
+        </div>
+        <div class="ms-name__methods" role="radiogroup" aria-label="{{ 'personalize.method_label' | t | escape }}">
+          <label><input type="radio" name="HomeNameMethod" value="laser" checked data-pz-method><span>{{ 'home.nm_laser' | t }}</span></label>
+          <label><input type="radio" name="HomeNameMethod" value="emboss" data-pz-method><span>{{ 'home.nm_emboss' | t }}</span></label>
+        </div>
+        <p class="ms-name__note">{{ 'home.nm_note' | t }}</p>
+        <a class="ms-name__link" href="{{ pz_url }}">{{ 'home.nm_cta' | t }} {% render 'icon', name: 'arrow-right' %}</a>
+      </div>
+    </div>
+  </section>
 
   {%- comment -%} ── Deals: only products with a compare-at price above their price ── {%- endcomment -%}
   {%- assign deal_count = 0 -%}

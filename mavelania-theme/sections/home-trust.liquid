@@ -1,6 +1,7 @@
 {%- comment -%}
-  Home page, closing: the brand in three facts and a photograph, the
-  questions people ask before ordering, and recently viewed pieces.
+  Home page, closing: the questions people ask before ordering, and
+  recently viewed pieces. (The atelier photograph sits in the dark atelier
+  band of sections/mavelania-home.liquid.)
   Trust is carried by the facts themselves (company details, policies,
   one contact address), not by slogans.
 {%- endcomment -%}
@@ -17,20 +18,6 @@
 -%}
 <div class="ms-home">
 
-  <section class="ms-house" aria-labelledby="HomeHouseTitle" data-chapter="cream">
-    <div class="ms-wrap ms-house__grid">
-      <div class="ms-house__media">
-        <img src="{{ 'home-house-atelier.webp' | asset_url }}" alt="{{ 'story.image_alt' | t | escape }}" width="1400" height="1400" loading="lazy" decoding="async">
-      </div>
-      <div class="ms-house__copy">
-        <p class="ms-eyebrow">{{ 'story.eyebrow' | t }}</p>
-        <h2 id="HomeHouseTitle" class="ms-house__title">{{ 'story.p1' | t }}</h2>
-        {%- if about_page != blank -%}
-          <a class="ms-button ms-button--outline" href="{{ about_page.url }}">{{ 'story.cta' | t }} {% render 'icon', name: 'arrow-right' %}</a>
-        {%- endif -%}
-      </div>
-    </div>
-  </section>
 
   <section class="ms-section ms-wrap ms-faq" aria-labelledby="HomeFaqTitle" data-chapter="cream">
     <header class="ms-faq__head">

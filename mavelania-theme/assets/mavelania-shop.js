@@ -1408,6 +1408,18 @@
     });
   });
 
+  /* Home personalization: letters typed so far, and the method shown on
+     the leather (laser engraving or embossing). */
+  $$('[data-pz-try]').forEach(function (box) {
+    var input = $('[data-pz-input]', box);
+    var count = $('[data-pz-count]', box);
+    var plate = $('[data-pz-plate]', box);
+    if (input && count) input.addEventListener('input', function () { count.textContent = String(input.value.length); });
+    $$('[data-pz-method]', box).forEach(function (radio) {
+      radio.addEventListener('change', function () { if (radio.checked && plate) plate.setAttribute('data-method', radio.value); });
+    });
+  });
+
   /* Product page: a photograph in the grid under the main one shows large. */
   $$('[data-more-media]').forEach(function (tile) {
     tile.addEventListener('click', function () {

@@ -9,8 +9,7 @@
    own voice (quotes, the second half of a heading), the films and
    personalization.
 
-   Type applies to every page. Layout applies to every page except the home
-   page (body[data-page="home"]), which keeps its own design.
+   Type and layout apply to every page, the home page included.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
@@ -65,8 +64,8 @@ h1, h2, h3, h4 { font-family: var(--ms-serif); }
 .ms-card__type, .ms-card__kind, .ms-card__leather { font-family: var(--ms-mono); }
 .ms-house__title { font-size: clamp(1.6rem, 2.6vw, 2.4rem) !important; }
 
-/* ── 2 Layout, every page but home ──────────────────────────────────────── */
-body:not([data-page="home"]) {
+/* ── 2 Layout, every page ──────────────────────────────────────── */
+body {
   --ms-radius: 0px;
   --tone-radius: 0px;
   --tone-bg: var(--at-bg) !important;
@@ -82,44 +81,44 @@ body:not([data-page="home"]) {
   background: var(--at-bg) !important;
   color: var(--at-ink);
 }
-body:not([data-page="home"]) main,
-body:not([data-page="home"]) main :is(section, article, header, .ms-section, [data-chapter]):not(.ms-pzx):not(.ms-contact__intro):not(.ms-ab__statement) { background-color: transparent; }
-body:not([data-page="home"]) main { background: var(--at-bg); }
+body main,
+body main :is(section, article, header, .ms-section, [data-chapter]):not(.ms-pzx):not(.ms-contact__intro):not(.ms-ab__statement) { background-color: transparent; }
+body main { background: var(--at-bg); }
 
 /* square corners throughout, round things stay round */
-body:not([data-page="home"]) :is(main, .ms-drawer, .ms-quick) *:not(svg):not(svg *):not([class*="dot"]):not(.ms-swatch):not(.ms-card__favorite):not(.ms-buybox__favorite):not([class*="__icon"]):not(.ms-pzx__colors *):not(.ms-pzband__mark):not([class*="avatar"]):not(.ms-carousel__arrow):not(.ms-pstory__arrow) {
+body :is(main, .ms-drawer, .ms-quick) *:not(svg):not(svg *):not([class*="dot"]):not(.ms-swatch):not(.ms-card__favorite):not(.ms-buybox__favorite):not([class*="__icon"]):not(.ms-pzx__colors *):not(.ms-pzband__mark):not([class*="avatar"]):not(.ms-carousel__arrow):not(.ms-pstory__arrow) {
   border-radius: 0 !important;
 }
-body:not([data-page="home"]) :is(.ms-film, .ms-card, .ms-card__media, .ms-pstory, .ms-pstory__look, .ms-contact__card, .ms-ab__company-card, .ms-pz__try-grid) { box-shadow: none !important; }
+body :is(.ms-film, .ms-card, .ms-card__media, .ms-pstory, .ms-pstory__look, .ms-contact__card, .ms-ab__company-card, .ms-pz__try-grid) { box-shadow: none !important; }
 
 /* buttons: solid espresso, square, capitals */
-body:not([data-page="home"]) main .ms-button { min-height: 48px; border-radius: 0; font-size: 12.5px; }
-body:not([data-page="home"]) main .ms-button--primary { border-color: var(--mv-oxblood); background: var(--mv-oxblood); color: #fff; }
-body:not([data-page="home"]) main .ms-button--primary:hover { border-color: var(--at-accent); background: var(--at-accent); color: #fff; }
-body:not([data-page="home"]) main .ms-button--outline { border: 1px solid var(--at-ink); background: transparent; color: var(--at-ink); }
-body:not([data-page="home"]) main .ms-button--outline:hover { background: var(--at-ink); color: var(--at-bg); }
+body main .ms-button { min-height: 48px; border-radius: 0; font-size: 12.5px; }
+body main .ms-button--primary { border-color: var(--mv-oxblood); background: var(--mv-oxblood); color: #fff; }
+body main .ms-button--primary:hover { border-color: var(--at-accent); background: var(--at-accent); color: #fff; }
+body main .ms-button--outline { border: 1px solid var(--at-ink); background: transparent; color: var(--at-ink); }
+body main .ms-button--outline:hover { background: var(--at-ink); color: var(--at-bg); }
 
 /* breadcrumbs and small print in mono */
-body:not([data-page="home"]) .ms-breadcrumb,
-body:not([data-page="home"]) .ms-breadcrumb a { font-family: var(--ms-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--at-muted); }
+body .ms-breadcrumb,
+body .ms-breadcrumb a { font-family: var(--ms-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--at-muted); }
 
 /* ── 3 Product cards (collections, search, related) ─────────────────────── */
-body:not([data-page="home"]) .ms-card { border: 0; background: transparent; }
-body:not([data-page="home"]) .ms-card__media { background: var(--at-surface); }
-body:not([data-page="home"]) .ms-card__body { gap: 3px; padding: 12px 0 0; border-top: 0; background: transparent; }
-body:not([data-page="home"]) .ms-card__body::before,
-body:not([data-page="home"]) .ms-card__body::after { display: none; }
-body:not([data-page="home"]) .ms-card__title { font-size: 13.5px; line-height: 1.3; }
-body:not([data-page="home"]) .ms-card__title a { color: var(--at-ink); }
-body:not([data-page="home"]) .ms-card__type { order: 3; color: var(--at-muted); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
-body:not([data-page="home"]) .ms-card__price { font-family: var(--ms-sans); font-weight: 600; font-size: 14px; }
-body:not([data-page="home"]) .ms-card__price s,
-body:not([data-page="home"]) .ms-card__price del { color: #9e2b25; font-weight: 400; }
-body:not([data-page="home"]) .ms-card:hover .ms-card__media { box-shadow: none; transform: none; }
-body:not([data-page="home"]) .ms-badge { border-radius: 0; font-family: var(--ms-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
-body:not([data-page="home"]) .ms-badge--sale { background: var(--at-accent); color: #fff; }
-body:not([data-page="home"]) .ms-badge--new { background: var(--at-bg); color: var(--at-ink); }
-body:not([data-page="home"]) .ms-grid--collection { column-gap: clamp(14px, 1.8vw, 24px); row-gap: clamp(28px, 3vw, 44px); }
+body .ms-card { border: 0; background: transparent; }
+body .ms-card__media { background: var(--at-surface); }
+body .ms-card__body { gap: 3px; padding: 12px 0 0; border-top: 0; background: transparent; }
+body .ms-card__body::before,
+body .ms-card__body::after { display: none; }
+body .ms-card__title { font-size: 13.5px; line-height: 1.3; }
+body .ms-card__title a { color: var(--at-ink); }
+body .ms-card__type { order: 3; color: var(--at-muted); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
+body .ms-card__price { font-family: var(--ms-sans); font-weight: 600; font-size: 14px; }
+body .ms-card__price s,
+body .ms-card__price del { color: #9e2b25; font-weight: 400; }
+body .ms-card:hover .ms-card__media { box-shadow: none; transform: none; }
+body .ms-badge { border-radius: 0; font-family: var(--ms-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+body .ms-badge--sale { background: var(--at-accent); color: #fff; }
+body .ms-badge--new { background: var(--at-bg); color: var(--at-ink); }
+body .ms-grid--collection { column-gap: clamp(14px, 1.8vw, 24px); row-gap: clamp(28px, 3vw, 44px); }
 
 /* ── 4 Collection: split header ─────────────────────────────────────────── */
 .ms-cohero { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 calc(-1 * var(--ms-gutter, 16px)) clamp(18px, 2.4vw, 30px); border-bottom: 1px solid var(--at-ink); }
@@ -139,8 +138,8 @@ body:not([data-page="home"]) .ms-grid--collection { column-gap: clamp(14px, 1.8v
 .ms-collection .ms-catnav { gap: 0 22px; border: 0; }
 .ms-collection .ms-catnav a { padding: 8px 0; border: 0 !important; border-bottom: 2px solid transparent !important; background: none !important; color: var(--at-muted) !important; font: 600 12px/1 var(--ms-mono); letter-spacing: .12em; text-transform: uppercase; }
 .ms-collection .ms-catnav a[aria-current="page"] { border-bottom-color: var(--at-ink) !important; color: var(--at-ink) !important; }
-body:not([data-page="home"]) .mv-collection-toolbar select,
-body:not([data-page="home"]) .mv-collection-toolbar summary { border: 1px solid var(--at-ink) !important; background: transparent !important; font: 600 12px/1 var(--ms-mono); letter-spacing: .1em; text-transform: uppercase; }
+body .mv-collection-toolbar select,
+body .mv-collection-toolbar summary { border: 1px solid var(--at-ink) !important; background: transparent !important; font: 600 12px/1 var(--ms-mono); letter-spacing: .1em; text-transform: uppercase; }
 
 /* ── 5 Product page ─────────────────────────────────────────────────────── */
 body[data-page="product"] .ms-buybox h1 { font-size: clamp(2.6rem, 4.4vw, 4rem) !important; margin-top: 4px; }
@@ -176,51 +175,51 @@ body[data-page="product"] .ms-buyform__add:hover { border-color: var(--mv-oxbloo
 body[data-page="product"] .ms-buyform__now:hover { background: var(--mv-ink) !important; color: var(--mv-cream) !important; }
 
 body[data-page="product"] [data-mobile-add] { border-radius: 0 !important; background: var(--mv-oxblood) !important; color: #fff !important; box-shadow: none !important; font-family: var(--ms-sans); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-body:not([data-page="home"]) .ms-button--cta { box-shadow: none !important; }
+body .ms-button--cta { box-shadow: none !important; }
 
 /* ── 6 Personalize, About, Contact: a dark espresso band where there is one ─ */
-body:not([data-page="home"]) .ms-pzx { background: var(--at-band); }
-body:not([data-page="home"]) .ms-ab__statement { background: var(--at-band); }
-body:not([data-page="home"]) .ms-ab__statement .ms-ab__quote { color: var(--at-band-ink); }
-body:not([data-page="home"]) .ms-ab__statement .ms-ab__sign { color: #d9a764; }
-body:not([data-page="home"]) .ms-ab__make { background: var(--at-surface); }
-body:not([data-page="home"]) .ms-ab__cats a { border: 1px solid var(--at-ink); background: transparent; font: 600 12px/1 var(--ms-mono); letter-spacing: .1em; text-transform: uppercase; }
-body:not([data-page="home"]) .ms-ab__cats a:hover { background: var(--at-ink); color: var(--at-bg); }
-body:not([data-page="home"]) .ms-ab__title { font-size: clamp(3rem, 6.4vw, 6rem) !important; max-width: 12ch; }
-body:not([data-page="home"]) .ms-ab__h2 { font-size: clamp(2.2rem, 3.8vw, 3.6rem) !important; }
-body:not([data-page="home"]) .ms-ab__belief { padding-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--at-ink); }
-body:not([data-page="home"]) .ms-ab__beliefs { gap: clamp(40px, 5vw, 72px); }
-body:not([data-page="home"]) .ms-ab__facts li,
-body:not([data-page="home"]) .ms-pz__badges li { border-color: var(--at-ink); background: transparent; font-family: var(--ms-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; }
-body:not([data-page="home"]) .ms-ab__company-card { border: 1px solid var(--at-ink); background: transparent; }
-body:not([data-page="home"]) .ms-ab__registry a { border-color: var(--at-ink); font-family: var(--ms-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-body:not([data-page="home"]) .ms-pz__hero .ms-heading { font-size: clamp(3.2rem, 7vw, 6.6rem) !important; }
-body:not([data-page="home"]) .ms-pzx__title { font-size: clamp(2.6rem, 5vw, 4.8rem) !important; max-width: 16ch; }
-body:not([data-page="home"]) .ms-pzx__col h3 { font-family: var(--ms-serif); font-weight: 800; font-size: clamp(1.6rem, 2.4vw, 2.2rem); text-transform: uppercase; letter-spacing: .01em; }
+body .ms-pzx { background: var(--at-band); }
+body .ms-ab__statement { background: var(--at-band); }
+body .ms-ab__statement .ms-ab__quote { color: var(--at-band-ink); }
+body .ms-ab__statement .ms-ab__sign { color: #d9a764; }
+body .ms-ab__make { background: var(--at-surface); }
+body .ms-ab__cats a { border: 1px solid var(--at-ink); background: transparent; font: 600 12px/1 var(--ms-mono); letter-spacing: .1em; text-transform: uppercase; }
+body .ms-ab__cats a:hover { background: var(--at-ink); color: var(--at-bg); }
+body .ms-ab__title { font-size: clamp(3rem, 6.4vw, 6rem) !important; max-width: 12ch; }
+body .ms-ab__h2 { font-size: clamp(2.2rem, 3.8vw, 3.6rem) !important; }
+body .ms-ab__belief { padding-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--at-ink); }
+body .ms-ab__beliefs { gap: clamp(40px, 5vw, 72px); }
+body .ms-ab__facts li,
+body .ms-pz__badges li { border-color: var(--at-ink); background: transparent; font-family: var(--ms-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; }
+body .ms-ab__company-card { border: 1px solid var(--at-ink); background: transparent; }
+body .ms-ab__registry a { border-color: var(--at-ink); font-family: var(--ms-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+body .ms-pz__hero .ms-heading { font-size: clamp(3.2rem, 7vw, 6.6rem) !important; }
+body .ms-pzx__title { font-size: clamp(2.6rem, 5vw, 4.8rem) !important; max-width: 16ch; }
+body .ms-pzx__col h3 { font-family: var(--ms-serif); font-weight: 800; font-size: clamp(1.6rem, 2.4vw, 2.2rem); text-transform: uppercase; letter-spacing: .01em; }
 
 /* contact card: square, hairlines, espresso panel */
-body:not([data-page="home"]) .ms-contact__card { border: 1px solid var(--at-ink); background: var(--at-bg); }
-body:not([data-page="home"]) .ms-contact__intro { background: var(--at-band); }
-body:not([data-page="home"]) .ms-contact__intro::after { border-radius: 0; }
-body:not([data-page="home"]) .ms-contact__field input,
-body:not([data-page="home"]) .ms-contact__field textarea { border: 1px solid var(--at-border); background: #f6f2ea; }
-body:not([data-page="home"]) .ms-contact__field input:focus,
-body:not([data-page="home"]) .ms-contact__field textarea:focus { border-color: var(--at-ink); box-shadow: none; }
-body:not([data-page="home"]) .ms-contact__field label,
-body:not([data-page="home"]) .ms-contact__topics legend { font-family: var(--ms-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
-body:not([data-page="home"]) .ms-contact__chip span { border-color: var(--at-ink); background: transparent; font-family: var(--ms-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
-body:not([data-page="home"]) .ms-contact__chip input:checked + span { border-color: var(--at-ink); background: var(--at-ink); color: var(--at-bg); }
-body:not([data-page="home"]) .ms-contact__mail { border-radius: 0; }
-body:not([data-page="home"]) .ms-contact-more__links a { border-color: var(--at-ink); font-family: var(--ms-mono); text-transform: uppercase; }
+body .ms-contact__card { border: 1px solid var(--at-ink); background: var(--at-bg); }
+body .ms-contact__intro { background: var(--at-band); }
+body .ms-contact__intro::after { border-radius: 0; }
+body .ms-contact__field input,
+body .ms-contact__field textarea { border: 1px solid var(--at-border); background: #f6f2ea; }
+body .ms-contact__field input:focus,
+body .ms-contact__field textarea:focus { border-color: var(--at-ink); box-shadow: none; }
+body .ms-contact__field label,
+body .ms-contact__topics legend { font-family: var(--ms-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+body .ms-contact__chip span { border-color: var(--at-ink); background: transparent; font-family: var(--ms-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+body .ms-contact__chip input:checked + span { border-color: var(--at-ink); background: var(--at-ink); color: var(--at-bg); }
+body .ms-contact__mail { border-radius: 0; }
+body .ms-contact-more__links a { border-color: var(--at-ink); font-family: var(--ms-mono); text-transform: uppercase; }
 
 /* trust strip above the footer */
-body:not([data-page="home"]) .ms-trust,
-body:not([data-page="home"]) .ms-trustbar { border-color: var(--at-ink); background: transparent; }
+body .ms-trust,
+body .ms-trustbar { border-color: var(--at-ink); background: transparent; }
 
 /* footer: parchment with a firm top rule (the logo is dark, so the band stays light) */
-body:not([data-page="home"]) .ms-footer { border-top: 1px solid var(--at-ink); background: var(--at-surface) !important; background-image: none !important; }
-body:not([data-page="home"]) .ms-footer h2,
-body:not([data-page="home"]) .ms-footer h3 { font-family: var(--ms-mono) !important; font-size: 11.5px !important; font-weight: 600 !important; letter-spacing: .14em !important; text-transform: uppercase; }
+body .ms-footer { border-top: 1px solid var(--at-ink); background: var(--at-surface) !important; background-image: none !important; }
+body .ms-footer h2,
+body .ms-footer h3 { font-family: var(--ms-mono) !important; font-size: 11.5px !important; font-weight: 600 !important; letter-spacing: .14em !important; text-transform: uppercase; }
 
 /* ── 7 Product gallery fills the space beside the buy box ───────────────── */
 .mv-product-more { display: none; }
@@ -232,67 +231,69 @@ body:not([data-page="home"]) .ms-footer h3 { font-family: var(--ms-mono) !import
   :is(.mv-product-more--3, .mv-product-more--5) .mv-product-more__tile:first-child { aspect-ratio: 2 / 1; }
   .mv-product-more__tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
   .mv-product-more__tile:hover img { transform: scale(1.03); }
-  body:not([data-page="home"]) .mv-product-more__tile { border-radius: 0; }
+  body .mv-product-more__tile { border-radius: 0; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   8 Signature palette (every page)
-   One colour to remember: Mavelania oxblood, the deep red of the bordeaux
-   bags. Cognac for marks and numbers, a warm cream ground, near-black ink.
-   ─ oxblood   #7a1f2b  buttons, bands, the announcement bar, the ribbon
-   ─ deep      #4f0f1a  hover, the darkest bands
-   ─ cognac    #c46a2b  eyebrows, numbers, badges, small marks
-   ─ gold      #e7b866  marks on oxblood
-   ─ saffron   #f7e6b0  the ground;  saffron #f0d47e  the second ground
+   8 Palette (every page): a workshop ground
+   ─ ground    #e3e0d5  warm stone, the whole page and the header
+   ─ second    #d7d3c6  alternating sections, the footer
+   ─ ink       #2a2c22  dark olive: text, buttons, dark bands, the ribbon
+   ─ mustard   #c4913a  the announcement bar, badges, marks
+   (The variable names --mv-oxblood, --mv-gold … are kept so every rule
+   that uses them follows this palette.)
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
-  --mv-oxblood: #7a1f2b;
-  --mv-oxblood-deep: #4f0f1a;
-  --mv-cognac: #c46a2b;
-  --mv-cognac-ink: #8f4216;
-  --mv-gold: #e7b866;
-  --mv-cream: #f7e6b0;
-  --mv-paper: #f0d47e;
-  --mv-ink: #1c0f0d;
+  --mv-oxblood: #2a2c22;
+  --mv-oxblood-deep: #1c1d16;
+  --mv-cognac: #c4913a;
+  --mv-cognac-ink: #6f5219;
+  --mv-gold: #d9a54a;
+  --mv-blush: #c4913a;
+  --mv-rose-grey: #c9c4b4;
+  --mv-teal: #e3e0d5;
+  --mv-cream: #e3e0d5;
+  --mv-paper: #d7d3c6;
+  --mv-ink: #2a2c22;
 
   --tone-bg: var(--mv-cream);
   --tone-band: var(--mv-paper);
-  --tone-surface: #fffbee;
-  --tone-paper: #fffbee;
+  --tone-surface: #ebe8e0;
+  --tone-paper: #ebe8e0;
   --tone-header: var(--mv-cream);
   --tone-ink: var(--mv-ink);
-  --tone-soft: #3a2e14;
-  --tone-muted: #5e4e26;
-  --tone-line: rgba(28, 15, 13, .18);
+  --tone-soft: #3c3e33;
+  --tone-muted: #5c5e50;
+  --tone-line: rgba(42, 44, 34, .2);
   --tone-accent: var(--mv-cognac);
-  --tone-seam: rgba(122, 31, 43, .45);
-  --tone-sale: var(--mv-oxblood);
+  --tone-seam: rgba(42, 44, 34, .35);
+  --tone-sale: #9b3b2a;
 
   --ms-bg: var(--mv-cream);
-  --ms-surface: #fffbee;
+  --ms-surface: #ebe8e0;
   --ms-tint: var(--mv-paper);
   --ms-ink: var(--mv-ink);
-  --ms-ink-soft: #3a2e14;
-  --ms-muted: #5e4e26;
-  --ms-line: rgba(28, 15, 13, .18);
+  --ms-ink-soft: #3c3e33;
+  --ms-muted: #5c5e50;
+  --ms-line: rgba(42, 44, 34, .2);
   --ms-leather: var(--mv-cognac);
   --ms-accent: var(--mv-cognac);
   --ms-espresso: var(--mv-ink);
   --ms-burgundy: var(--mv-oxblood);
   --ms-cta: var(--mv-oxblood);
   --ms-cta-hover: var(--mv-oxblood-deep);
-  --ms-cta-ink: #fff;
-  --ms-sale: var(--mv-oxblood);
-  --ms-tag: #fffbee;
-  --ms-seam: rgba(122, 31, 43, .4);
+  --ms-cta-ink: var(--mv-cream);
+  --ms-sale: #9b3b2a;
+  --ms-tag: #ebe8e0;
+  --ms-seam: rgba(42, 44, 34, .3);
 
   --at-bg: var(--mv-cream);
   --at-surface: var(--mv-paper);
   --at-ink: var(--mv-ink);
-  --at-soft: #3a2e14;
-  --at-muted: #5e4e26;
-  --at-rule: #e2c77a;
-  --at-border: #b89a4a;
+  --at-soft: #3c3e33;
+  --at-muted: #5c5e50;
+  --at-rule: #c9c4b4;
+  --at-border: #9d9886;
   --at-band: var(--mv-oxblood);
   --at-band-ink: var(--mv-cream);
   --at-accent: var(--mv-cognac);
@@ -300,13 +301,13 @@ body:not([data-page="home"]) .ms-footer h3 { font-family: var(--ms-mono) !import
 html { background-color: var(--mv-cream); }
 body { background-color: var(--mv-cream) !important; }
 
-/* Announcement bar and ribbon: the oxblood signature at the top of every page */
+/* Announcement bar and ribbon (section 11 sets the final colours) */
 .ms-topbar, .mv-announcement { background: var(--mv-oxblood) !important; color: var(--mv-cream) !important; }
 .ms-topbar a, .ms-topbar .ms-icon { color: var(--mv-cream) !important; }
 .ms-ribbon { background: var(--mv-oxblood) !important; color: var(--mv-cream) !important; }
-.ms-ribbon::before { background: linear-gradient(90deg, var(--mv-oxblood), rgba(122, 31, 43, 0)) !important; }
-.ms-ribbon::after { background: linear-gradient(270deg, var(--mv-oxblood), rgba(122, 31, 43, 0)) !important; }
-.ms-ribbon__track { border-block-color: rgba(231, 184, 102, .35) !important; }
+.ms-ribbon::before { background: linear-gradient(90deg, var(--mv-oxblood), rgba(93, 107, 107, 0)) !important; }
+.ms-ribbon::after { background: linear-gradient(270deg, var(--mv-oxblood), rgba(93, 107, 107, 0)) !important; }
+.ms-ribbon__track { border-block-color: rgba(247, 203, 202, .35) !important; }
 .ms-ribbon__list li, .ms-ribbon__list li span { color: var(--mv-cream) !important; }
 .ms-ribbon .ms-icon, .ms-ribbon__list li::after { color: var(--mv-gold) !important; }
 
@@ -336,8 +337,8 @@ body[data-page="product"] .ms-buyform__now { background: transparent !important;
 .ms-pzx__col em { color: var(--mv-gold) !important; }
 .ms-pzband .ms-button--primary, .ms-contact__mail { border-color: var(--mv-cream) !important; background: var(--mv-cream) !important; color: var(--mv-oxblood) !important; }
 .ms-pzband .ms-button--primary:hover { background: #fff !important; }
-.ms-contact__intro::after, .ms-pzband__mark { border-color: rgba(231, 184, 102, .5) !important; }
-.ms-pzx__cols, .ms-pzx__col { border-color: rgba(231, 184, 102, .28) !important; }
+.ms-contact__intro::after, .ms-pzband__mark { border-color: rgba(247, 203, 202, .5) !important; }
+.ms-pzx__cols, .ms-pzx__col { border-color: rgba(247, 203, 202, .28) !important; }
 
 /* Home chapters: alternating cream and paper, numbers and buttons in oxblood */
 .ms-chapter:nth-of-type(even), .ms-house { background-color: var(--mv-paper) !important; }
@@ -350,7 +351,7 @@ body[data-page="product"] .ms-buyform__now { background: transparent !important;
 
 /* Form focus, chips and swatches pick up the signature */
 .ms-contact__chip input:checked + span, .ms-pz__chip input:checked + span { border-color: var(--mv-oxblood) !important; background: var(--mv-oxblood) !important; color: #fff !important; }
-.ms-contact__field input:focus, .ms-contact__field textarea:focus { border-color: var(--mv-oxblood) !important; box-shadow: 0 0 0 3px rgba(122, 31, 43, .14) !important; }
+.ms-contact__field input:focus, .ms-contact__field textarea:focus { border-color: var(--mv-oxblood) !important; box-shadow: 0 0 0 3px rgba(93, 107, 107, .18) !important; }
 body[data-page="product"] .mv-product-thumbs button[aria-current="true"] { border-color: var(--mv-oxblood) !important; }
 
 /* Footer: paper ground with an oxblood top rule */
@@ -376,3 +377,151 @@ body[data-page="product"] .mv-product-thumbs button[aria-current="true"] { borde
 
 /* ── 10 House section: the atelier photograph, the bag kept whole ───────── */
 .ms-house__media img { object-position: center 58% !important; }
+
+/* ── 11 Palette: mustard bar, stone header, olive ribbon and footer band ─ */
+.ms-topbar, .mv-announcement { background: var(--mv-cognac) !important; color: var(--mv-ink) !important; }
+.ms-topbar a, .ms-topbar .ms-icon, .ms-topbar span { color: var(--mv-ink) !important; }
+.ms-header, .ms-header__bar { background: var(--mv-cream) !important; }
+.ms-header .ms-nav { background: var(--mv-cream) !important; border-top-color: var(--tone-line) !important; }
+.ms-header { border-bottom: 1px solid var(--mv-ink) !important; }
+.ms-ribbon { background: var(--mv-ink) !important; color: var(--mv-cream) !important; }
+.ms-ribbon::before { background: linear-gradient(90deg, var(--mv-ink), rgba(42, 44, 34, 0)) !important; }
+.ms-ribbon::after { background: linear-gradient(270deg, var(--mv-ink), rgba(42, 44, 34, 0)) !important; }
+.ms-ribbon__track { border-block-color: rgba(196, 145, 58, .35) !important; }
+.ms-ribbon__list li, .ms-ribbon__list li span { color: var(--mv-cream) !important; }
+.ms-ribbon .ms-icon, .ms-ribbon__list li::after { color: var(--mv-gold) !important; }
+.ms-chapter__num { color: var(--mv-ink) !important; }
+.ms-card__favorite[aria-pressed="true"] svg, .ms-buybox__favorite[aria-pressed="true"] svg { color: var(--mv-ink); fill: var(--mv-cognac); }
+
+/* Footer: stone ground for the links and the logo (the logo is black), then
+   a dark olive band with the house name set large. */
+.ms-footer { background: var(--mv-paper) !important; background-image: none !important; border-top: 1px solid var(--mv-ink) !important; }
+.ms-footer .mv-brand-signature { color: var(--mv-cognac-ink) !important; }
+.ms-footer__label { font-family: var(--ms-mono) !important; color: var(--tone-muted) !important; }
+.ms-footer__band { margin-top: clamp(28px, 4vw, 48px); background: var(--mv-ink); color: var(--mv-cream); }
+.ms-footer__mark { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); padding-block: clamp(18px, 3vw, 36px) clamp(8px, 1.4vw, 16px); }
+.ms-footer__mark-word { display: block; margin: 0; color: var(--mv-cream); font: 800 clamp(3.2rem, 13.5vw, 13rem)/.82 var(--ms-serif); letter-spacing: -.005em; text-transform: uppercase; white-space: nowrap; }
+.ms-footer__mark-dot { flex: none; width: clamp(14px, 1.6vw, 22px); height: clamp(14px, 1.6vw, 22px); border-radius: 50%; background: var(--mv-cognac); }
+.ms-footer__band .ms-footer__bottom { border-top: 1px solid rgba(227, 224, 213, .18); color: rgba(227, 224, 213, .75); }
+.ms-footer__band .ms-footer__bottom .ms-icon { color: var(--mv-gold); }
+
+/* ── 12 Palette: the last warm tones from older layers ─────────────────── */
+:root { --ms-tint-2: var(--mv-paper); }
+.ms-contact__topics legend, .ms-contact__field label, .ms-contact-more__links a,
+.ms-ab__cats a, .ms-ab__registry a, .ms-pz__chip > span, .ms-contact__chip span { color: var(--mv-ink) !important; border-color: rgba(42, 44, 34, .22) !important; }
+.ms-contact__send p, .ms-ab__facts-list dt, .ms-ab__facts-list dd small,
+.mv-sort label, .mv-filter-price label, .mv-contact-row label, .mv-about-facts dt, .mv-collection-empty,
+.mv-eyebrow, .mv-faq-intro { color: var(--tone-muted) !important; }
+.ms-contact__field input, .ms-contact__field textarea, .ms-contact__field select,
+.ms-pz input, .ms-pz textarea { background: #f1efe8 !important; border-color: rgba(42, 44, 34, .22) !important; color: var(--mv-ink) !important; }
+.ms-film__tag small, .ms-chapters .ms-open--film .ms-open__copy .ms-eyebrow { color: var(--mv-gold) !important; }
+.ms-pstory__look { background: var(--mv-paper) !important; }
+.ms-pz__icon, .ms-ab__company-icon { background: linear-gradient(150deg, var(--mv-oxblood), var(--mv-oxblood-deep)) !important; }
+.ms-pz__steps .ms-pz__icon svg, .ms-ab__company-icon svg { color: var(--mv-gold) !important; stroke: var(--mv-gold) !important; }
+.ms-pzx { background: linear-gradient(160deg, var(--mv-oxblood) 0%, var(--mv-oxblood-deep) 100%) !important; }
+.ms-pzband .ms-button--primary { color: var(--mv-ink) !important; }
+.ms-ab__company-icon { color: var(--mv-gold) !important; }
+.ms-contact__card { background: var(--mv-cream) !important; box-shadow: none !important; border: 1px solid var(--mv-ink) !important; }
+body .ms-contact__card { background: var(--at-bg) !important; }
+.ms-contact--compact .ms-contact__card { border-color: rgba(42, 44, 34, .14) !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   13 Home page in the workshop-catalogue layout
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* Opening: edge to edge, square, the words large over the film */
+.ms-chapters .ms-open, .ms-chapters .ms-open--film { width: 100% !important; max-width: none !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.ms-chapters .ms-open :is(.ms-open__media, .ms-open__film, video, picture, img) { border-radius: 0 !important; }
+.ms-chapters .ms-open__title { max-width: 12ch; color: var(--mv-cream) !important; font-size: clamp(2.8rem, 6.4vw, 6.4rem) !important; line-height: .88 !important; }
+.ms-chapters .ms-open__text { max-width: 46ch; color: rgba(227, 224, 213, .88) !important; }
+.ms-chapters .ms-open--film .ms-open__copy .ms-eyebrow, .ms-chapters .ms-open .ms-eyebrow { display: inline-block; padding: 4px 8px; background: var(--mv-cognac); color: var(--mv-ink) !important; font-size: 10.5px !important; text-shadow: none !important; }
+.ms-chapters .ms-open .ms-button--primary { border: 1px solid var(--mv-cream) !important; background: var(--mv-cream) !important; color: var(--mv-ink) !important; border-radius: 0 !important; }
+.ms-chapters .ms-open .ms-button--outline { border: 1px solid rgba(227, 224, 213, .85) !important; background: transparent !important; color: var(--mv-cream) !important; border-radius: 0 !important; }
+.ms-chapters .ms-open + .ms-ribbon { margin-top: 0 !important; }
+
+/* Shared: small mono label, mustard tag */
+.ms-index__eyebrow { margin: 0; color: var(--tone-muted); font: 500 11.5px/1.3 var(--ms-mono) !important; letter-spacing: .14em !important; text-transform: uppercase !important; }
+.ms-badge-tag { display: inline-block; margin: 0 0 14px; padding: 4px 8px; background: var(--mv-cognac); color: var(--mv-ink); font: 600 10.5px/1.2 var(--ms-mono); letter-spacing: .14em; text-transform: uppercase; }
+
+/* Catalogue: one large line per category */
+.ms-index { padding-block: clamp(40px, 6vw, 80px) clamp(24px, 3vw, 40px); }
+.ms-index__head { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--mv-ink); }
+.ms-index__all, .ms-feat__all, .ms-name__link { display: inline-flex; align-items: center; gap: 8px; color: var(--mv-ink); font: 600 11.5px/1.3 var(--ms-mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 5px; }
+.ms-index__all .ms-icon, .ms-feat__all .ms-icon, .ms-name__link .ms-icon { width: 14px; height: 14px; }
+.ms-index__list { margin: 0; padding: 0; list-style: none; }
+.ms-index__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(14px, 2.4vw, 32px); padding-block: clamp(4px, .8vw, 10px); border-bottom: 1px solid var(--mv-ink); color: var(--mv-ink); text-decoration: none; }
+.ms-index__name { font: 800 clamp(2.4rem, 6.2vw, 5.8rem)/.9 var(--ms-serif); letter-spacing: -.005em; text-transform: uppercase; transition: transform .35s ease, color .35s ease; }
+.ms-index__kinds { align-self: center; color: var(--tone-muted); font: 500 11px/1.4 var(--ms-mono); letter-spacing: .14em; text-transform: uppercase; }
+.ms-index__arrow .ms-icon { width: clamp(22px, 2.4vw, 32px); height: clamp(22px, 2.4vw, 32px); transition: transform .35s ease; }
+.ms-index__row:hover .ms-index__name { transform: translateX(12px); }
+.ms-index__row:hover .ms-index__arrow .ms-icon { transform: translateX(6px); }
+@media (max-width: 699px) {
+  .ms-index__row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; padding-block: 10px; }
+  .ms-index__kinds { grid-row: 2; grid-column: 1; }
+  .ms-index__arrow { grid-row: 1 / span 2; grid-column: 2; }
+}
+
+/* Featured: one rail, tabs per category */
+.ms-feat { padding-block: clamp(32px, 5vw, 64px); }
+.ms-feat__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: clamp(16px, 2vw, 24px); }
+.ms-feat__title { margin: 6px 0 0; font: 800 clamp(2rem, 3.6vw, 3.2rem)/.92 var(--ms-serif) !important; text-transform: uppercase; }
+.ms-feat__tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ms-feat__tab { padding: 8px 14px; border: 1px solid var(--mv-ink); background: transparent; color: var(--mv-ink); font: 600 11px/1 var(--ms-mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.ms-feat__tab[aria-selected="true"] { background: var(--mv-ink); color: var(--mv-cream); }
+.ms-feat .ms-carousel__track > * { flex: 0 0 clamp(220px, 22vw, 300px); }
+.ms-feat__all { margin-top: 18px; }
+.ms-feat .ms-carousel__arrow { border-radius: 0 !important; background: var(--mv-cream) !important; border: 1px solid var(--mv-ink) !important; color: var(--mv-ink) !important; }
+
+/* The atelier: a dark olive band */
+.ms-atl { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--mv-ink) !important; color: var(--mv-cream); }
+.ms-atl__media img { display: block; width: 100%; height: 100%; max-height: 640px; object-fit: cover; object-position: center 58%; }
+.ms-atl__copy { position: relative; align-self: center; padding: clamp(32px, 5vw, 80px); }
+.ms-atl__dot { display: block; width: 14px; height: 14px; margin-bottom: 22px; border-radius: 50%; background: var(--mv-cognac); }
+.ms-atl__title { margin: 0 0 14px; color: var(--mv-cream) !important; font: 800 clamp(2rem, 3.6vw, 3.4rem)/.92 var(--ms-serif) !important; text-transform: uppercase; }
+.ms-atl__text { max-width: 48ch; margin: 0 0 28px; color: rgba(227, 224, 213, .82); font: 400 15.5px/1.6 var(--ms-sans); }
+.ms-atl__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 30px; padding-top: 16px; border-top: 1px solid rgba(227, 224, 213, .22); }
+.ms-atl__facts dt { margin: 0 0 6px; color: rgba(227, 224, 213, .6); font: 500 10.5px/1.3 var(--ms-mono); letter-spacing: .14em; text-transform: uppercase; }
+.ms-atl__facts dd { margin: 0; color: var(--mv-cream); font: 800 clamp(1.1rem, 1.6vw, 1.45rem)/1 var(--ms-serif); text-transform: uppercase; }
+.ms-atl__cta { border: 1px solid var(--mv-cream) !important; background: var(--mv-cream) !important; color: var(--mv-ink) !important; border-radius: 0 !important; }
+.ms-atl__cta:hover { background: var(--mv-cognac) !important; border-color: var(--mv-cognac) !important; }
+@media (min-width: 900px) { .ms-atl { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ms-atl__media img { max-height: none; min-height: 520px; } }
+
+/* Personalization: the name on a piece of leather */
+.ms-name { padding-block: clamp(48px, 7vw, 96px); }
+.ms-name__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+@media (min-width: 900px) { .ms-name__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.ms-name__plate { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 4 / 3; background:
+    radial-gradient(120% 90% at 30% 20%, rgba(255, 214, 160, .22), transparent 60%),
+    radial-gradient(90% 80% at 80% 90%, rgba(0, 0, 0, .35), transparent 60%),
+    repeating-radial-gradient(circle at 40% 60%, rgba(0, 0, 0, .05) 0 1px, transparent 1px 3px),
+    #8a4f2a; box-shadow: inset 0 0 80px rgba(0, 0, 0, .35); }
+.ms-name__stitch { position: absolute; inset: clamp(14px, 2vw, 22px); border: 2px dashed rgba(244, 222, 190, .5); pointer-events: none; }
+.ms-name__text { max-width: 86%; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; font: 800 clamp(2.2rem, 5vw, 4.4rem)/1 var(--ms-serif); letter-spacing: .14em; text-transform: uppercase; transition: color .3s ease, text-shadow .3s ease; }
+.ms-name__plate[data-method="laser"] .ms-name__text { color: #2a150a; text-shadow: 0 1px 0 rgba(255, 220, 180, .18); }
+.ms-name__plate[data-method="emboss"] .ms-name__text { color: #7d4524; text-shadow: -1px -1px 1px rgba(0, 0, 0, .5), 1px 1px 1px rgba(255, 214, 170, .35); }
+.ms-name__foot { position: absolute; left: clamp(26px, 3vw, 36px); bottom: clamp(24px, 3vw, 32px); color: rgba(244, 222, 190, .6); font: 500 10px/1 var(--ms-mono); letter-spacing: .16em; text-transform: uppercase; }
+.ms-name__title { margin: 0 0 12px; font: 800 clamp(2rem, 3.6vw, 3.2rem)/.92 var(--ms-serif) !important; text-transform: uppercase; }
+.ms-name__text-copy { max-width: 46ch; margin: 0 0 22px; color: var(--tone-soft); font: 400 15.5px/1.6 var(--ms-sans); }
+.ms-name__label { display: block; margin-bottom: 8px; color: var(--tone-muted); font: 500 10.5px/1.3 var(--ms-mono); letter-spacing: .14em; text-transform: uppercase; }
+.ms-name__field { position: relative; max-width: 440px; }
+.ms-name__field input { width: 100%; padding: 14px 64px 14px 14px; border: 1px solid var(--mv-ink); border-radius: 0; background: #f1efe8; color: var(--mv-ink); font: 600 15px/1 var(--ms-mono); letter-spacing: .14em; text-transform: uppercase; }
+.ms-name__count { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); color: var(--tone-muted); font: 500 11px/1 var(--ms-mono); }
+.ms-name__methods { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px; }
+.ms-name__methods input { position: absolute; opacity: 0; pointer-events: none; }
+.ms-name__methods span { display: inline-block; padding: 8px 12px; border: 1px solid var(--mv-ink); font: 600 10.5px/1 var(--ms-mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.ms-name__methods input:checked + span { background: var(--mv-ink); color: var(--mv-cream); }
+.ms-name__methods input:focus-visible + span { outline: 2px solid var(--mv-cognac); outline-offset: 2px; }
+.ms-name__note { max-width: 46ch; margin: 0 0 16px; color: var(--tone-muted); font: 400 13px/1.5 var(--ms-sans); }
+
+/* Questions: ruled rows */
+.ms-faq .ms-accordion details { border-bottom: 1px solid var(--mv-ink) !important; border-radius: 0 !important; background: transparent !important; }
+.ms-faq .ms-accordion summary { font-weight: 600 !important; }
+.ms-faq .ms-accordion summary .ms-icon { border-radius: 0 !important; background: transparent !important; }
+.ms-faq { border-top: 1px solid var(--mv-ink); }
+
+/* Reassurance row above the footer: columns with rules, icons in mustard */
+.ms-prefooter { border-top: 1px solid var(--mv-ink); }
+.ms-prefooter .ms-trust { border: 0 !important; border-radius: 0 !important; background: transparent !important; }
+.ms-prefooter .ms-trust li { border-color: var(--tone-line) !important; }
+.ms-prefooter .ms-trust .ms-icon { color: var(--mv-cognac-ink) !important; }
+.ms-prefooter .ms-trust strong { font-family: var(--ms-serif) !important; font-weight: 800 !important; font-size: 1.1rem !important; text-transform: uppercase; }
+.ms-chapters .ms-open__title, .ms-chapters .ms-open__text { text-shadow: 0 2px 18px rgba(20, 20, 14, .45); }

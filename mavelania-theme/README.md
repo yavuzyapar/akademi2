@@ -154,10 +154,25 @@ başlık, kare renk seçicileri, çizgili açılır bölümler. Logo ve el yazı
 
 ## İmza renkleri
 
-Sitenin tamamı tek bir akılda kalıcı palet kullanır (`assets/mavelania-atelier.css`, bölüm 8):
-**bordo / oxblood #7a1f2b** (düğmeler, duyuru çubuğu, kayan şerit, koyu bantlar), **koyu bordo #4f0f1a** (üzerine gelince),
-**konyak #c46a2b** (etiketler, numaralar), **altın #e7b866** (bordo üzerindeki işaretler), **açık safran #f7e6b0** zemin,
-**safran sarısı #f0d47e** ikinci zemin, **mürekkep #1c0f0d** yazı. Renkleri değiştirmek için yalnızca bu değişkenleri düzenlemek yeter.
+Sitenin tamamı bir atölye paletiyle çalışır (`assets/mavelania-atelier.css`, bölüm 8):
+**taş #e3e0d5** zemin ve üst kısım, **açık taş #d7d3c6** footer ve ikinci zemin,
+**koyu zeytin #2a2c22** yazı, düğmeler, kayan şerit ve koyu bantlar, **hardal #c4913a**
+duyuru çubuğu, etiketler ve işaretler. Logo siyah olduğu için logonun durduğu üst kısım
+ve footer açık zeminde kalır; footer'ın altında koyu zeytin bantta "MAVELANIA" büyük yazılır.
+Renkleri değiştirmek için yalnızca bu değişkenleri düzenlemek yeter.
+
+## Ana sayfa düzeni
+
+`sections/mavelania-home.liquid` atölye kataloğu sırasıyla çalışır:
+kenardan kenara açılış filmi → kayan şerit → **katalog** (her kategori tek büyük satır,
+yanında o kategorideki ürün tipleri, ürünlerin kendisinden okunur) → **öne çıkanlar**
+(çanta / cüzdan / kartlık sekmeli tek ray) → **atölye bandı** (koyu zeytin, atölye
+fotoğrafı, malzeme · yapım · kişiselleştirme) → **kişiselleştirme** (ziyaretçi adını yazar,
+deri üzerinde lazer kazıma ya da kabartma olarak görür) → indirim varsa indirimdekiler.
+Ardından `sections/home-trust.liquid`: sık sorulan sorular. Güven satırı (gerçek deri,
+güvenli ödeme, iade süresi, uluslararası gönderim) her sayfada footer'ın üstündedir.
+Ana sayfadaki iletişim formu bölümü kaldırıldı (`templates/index.json`); bölüm dosyası
+duruyor, tema düzenleyiciden geri eklenebilir.
 
 ## Ürün görselleri ve sıralama
 
