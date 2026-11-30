@@ -15,7 +15,7 @@
 <div class="ms-addon" data-addon>
   <a class="ms-addon__image" href="{{ addon.url }}" tabindex="-1" aria-hidden="true">
     {%- if addon.featured_image -%}
-      {{ addon.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 64, height: 64 }}
+      {{ addon.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: addon.title, width: 64, height: 64 }}
     {%- endif -%}
   </a>
 

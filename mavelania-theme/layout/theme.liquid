@@ -16,13 +16,47 @@
       if request.page_type == 'blog' and blog.articles_count == 0
         assign seo_noindex = true
       endif
+      # Search results and the bag are for visitors, not for search engines.
+      if request.page_type == 'search' or request.page_type == 'cart'
+        assign seo_noindex = true
+      endif
+
+      # The personalization page lives at /collections/all?view=personalize.
+      # Shopify's canonical_url drops ?view=, which would point it at the
+      # product list; it gets its own canonical, title and description.
+      assign seo_personalize = false
+      if request.page_type == 'collection' and template.suffix == 'personalize'
+        assign seo_personalize = true
+      endif
+      if request.page_type == 'page' and template.suffix == 'personalize'
+        assign seo_personalize = true
+      endif
+      assign seo_canonical = canonical_url
+      if seo_personalize and request.page_type == 'collection'
+        assign seo_canonical = canonical_url | split: '?' | first | append: '?view=personalize'
+      endif
+
+      # Title: the admin SEO title first; the home page, until a title is set
+      # in Online Store → Preferences, says what the shop makes.
+      assign seo_title = page_title
+      if request.page_type == 'index' and page_title == shop.name
+        assign seo_title = 'seo.home_title' | t
+      elsif seo_personalize
+        assign seo_title = 'seo.personalize_title' | t
+      elsif request.page_type == 'collection' and collection.handle == 'all' and page_title == 'Products'
+        assign seo_title = 'seo.all_title' | t
+      elsif request.page_type == 'page' and page_title == shop.name and page.title != blank
+        assign seo_title = page.title
+      elsif request.page_type == 'search' and seo_title == blank
+        assign seo_title = 'seo.search_title' | t
+      endif
     -%}
     {% if seo_noindex %}
       <meta name="robots" content="noindex, follow, max-image-preview:large">
     {% else %}
       <meta name="robots" content="max-image-preview:large">
     {% endif %}
-    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="canonical" href="{{ seo_canonical }}">
 
     {%- if settings.favicon != blank -%}
       <link
@@ -41,13 +75,17 @@
         sizes="180x180"
         href="https:{{ settings.favicon | image_url: width: 180, height: 180 }}"
       >
+    {%- else -%}
+      {%- comment -%} No favicon chosen in Theme settings: the bundled mark. {%- endcomment -%}
+      <link rel="icon" type="image/png" sizes="192x192" href="{{ 'mavelania-favicon.png' | asset_url }}">
+      <link rel="apple-touch-icon" sizes="180x180" href="{{ 'mavelania-favicon.png' | asset_url }}">
     {%- endif -%}
 
     <link rel="preload" as="font" type="font/woff2" href="{{ 'font-archivo-v-l.woff2' | asset_url }}" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="{{ 'font-big-shoulders-v-l.woff2' | asset_url }}" crossorigin>
     {% render 'fonts' %}
 
-    <title>{{ page_title }}{% if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} &ndash; {{ current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
+    <title>{{ seo_title | escape }}{% if current_tags %} &ndash; {{ current_tags | join: ', ' | escape }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% unless seo_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
 
     {%- liquid
       # Meta description, in order of preference:
@@ -58,6 +96,24 @@
       # Product descriptions previously rendered at 320 characters and were
       # clipped mid-sentence in search results.
       assign seo_description = page_description
+      if seo_personalize
+        assign seo_description = 'seo.personalize_description' | t
+      endif
+      if seo_description == blank and request.page_type == 'product'
+        assign seo_description = product.description
+      endif
+      if seo_description == blank and request.page_type == 'page'
+        if template.suffix == 'about'
+          assign seo_description = 'seo.about_description' | t
+        elsif template.suffix == 'contact'
+          assign seo_description = 'seo.contact_description' | t
+        elsif template.suffix == 'faq'
+          assign seo_description = 'seo.faq_description' | t
+        endif
+      endif
+      if seo_description == blank and request.page_type == 'article'
+        assign seo_description = article.excerpt_or_content
+      endif
       if seo_description == blank and collection.description != blank
         assign seo_description = collection.description
       endif
@@ -113,8 +169,8 @@
       >
     {%- endif -%}
 
-    {% render 'social-meta-tags' %}
-    {% render 'structured-data' %}
+    {% render 'social-meta-tags', seo_title: seo_title, seo_description: seo_description, seo_canonical: seo_canonical %}
+    {% render 'structured-data', seo_title: seo_title, seo_description: seo_description, seo_canonical: seo_canonical %}
 
     {{ content_for_header }}
 

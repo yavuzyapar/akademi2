@@ -370,7 +370,7 @@
   <div class="ms-stickybar" data-stickybar hidden>
     <div class="ms-stickybar__inner">
       {% if product.featured_image %}
-        <img src="{{ product.featured_image | image_url: width: 160 }}" alt="" width="56" height="56" loading="lazy" data-stickybar-image>
+        <img src="{{ product.featured_image | image_url: width: 160 }}" alt="{{ product.title | escape }}" width="56" height="56" loading="lazy" data-stickybar-image>
       {% endif %}
       <div class="ms-stickybar__copy">
         <strong>{{ product.title }}</strong>

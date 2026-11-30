@@ -281,6 +281,37 @@ Tema hiçbir şeyi uydurmaz; veri yoksa ilgili öğe hiç görünmez.
 - **Product info** → az stok uyarısı ve eşiği, ek ürünler (koleksiyon, adet), set (aç/kapa, indirim kodu ve metni).
 - **Footer** → bülten kaydı (aboneler Customers altında `newsletter` etiketiyle saklanır).
 
+## SEO
+
+Her sayfa tek bir başlık, açıklama ve canonical adres üretir; aynı değerler
+sosyal paylaşım kartlarına (Open Graph, Twitter) ve yapısal veriye de gider
+(`layout/theme.liquid` → `seo_title`, `seo_description`, `seo_canonical`).
+
+- **Başlık:** Shopify yönetiminde girilen SEO başlığı önce gelir. Ana sayfaya
+  başlık girilmemişse "Mavelania | Handcrafted Leather Bags, Wallets & Card
+  Holders" yazılır. Kişiselleştirme sayfasının ve tüm ürünler listesinin kendi
+  başlığı vardır. Sayfa 2, 3… başlıkta "Page 2" olarak görünür.
+- **Açıklama:** Yönetimdeki SEO açıklaması → ürün açıklaması → koleksiyonun
+  kendi metni → Hakkımızda / İletişim / SSS / Kişiselleştirme için ayrı metin →
+  mağaza varsayılanı. 160 karakterde kelime sınırından kesilir. Metinler
+  `locales/en.default.json` → `seo` altında.
+- **Canonical:** Kişiselleştirme sayfası `/collections/all?view=personalize`
+  adresinde durduğu için kendi canonical adresini taşır; ürün listesiyle
+  karışmaz.
+- **Dizine eklenmeyenler:** arama sonuçları, sepet, boş blog ve Shopify'ın
+  "frontpage" koleksiyonu `noindex, follow` alır.
+- **Yapısal veri** (`snippets/structured-data.liquid`): Product (varyant
+  fiyatları, stok, iade politikası, `material: Genuine leather`), OnlineStore /
+  Organization, WebSite + arama, CollectionPage + ürün listesi, AboutPage,
+  ContactPage, kişiselleştirme için WebPage, FAQPage, Article,
+  BreadcrumbList. Gerçek yorum olmadığı için puan (`aggregateRating`) yoktur;
+  kargo ücretleri sabit olmadığı için `shippingDetails` eklenmedi.
+- **Görseller:** ürün görsellerinin alt metni ürün adı ve rengidir; paket,
+  ek ürün ve yapışkan satın alma çubuğundaki küçük görseller de ürün adını
+  taşır. Logo ve süs görselleri bilinçli olarak boş alt metinlidir.
+- **Favicon:** Tema ayarlarında seçilmemişse temadaki `mavelania-favicon.png`
+  kullanılır.
+
 ## Dosyalar
 
 - `assets/mavelania-shop.css`, `assets/mavelania-shop.js` – mağaza katmanı

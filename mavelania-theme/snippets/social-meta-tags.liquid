@@ -1,6 +1,7 @@
 {%- liquid
-  assign social_title = page_title | default: shop.name
-  assign social_description = page_description | default: settings.default_meta_description | default: shop.description | default: shop.name
+  assign social_title = seo_title | default: page_title | default: shop.name
+  assign social_description = seo_description | default: page_description | default: settings.default_meta_description | default: shop.description | default: shop.name
+  assign social_url = seo_canonical | default: canonical_url
   assign social_type = 'website'
   assign social_image = page_image
 
@@ -18,7 +19,7 @@
   assign social_locale = 'en_US'
 -%}
 <meta property="og:site_name" content="{{ shop.name | escape }}">
-<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:url" content="{{ social_url }}">
 <meta property="og:title" content="{{ social_title | escape }}">
 <meta property="og:type" content="{{ social_type }}">
 <meta property="og:description" content="{{ social_description | strip_html | strip_newlines | escape }}">

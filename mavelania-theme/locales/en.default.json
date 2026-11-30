@@ -164,7 +164,8 @@
     "account_short": "Account",
     "previous": "Previous",
     "next": "Next",
-    "turn_upright": "Please turn your phone upright to view Mavelania."
+    "turn_upright": "Please turn your phone upright to view Mavelania.",
+    "page": "Page {{ page }}"
   },
   "home": {
     "discover_collection": "Discover the collection",
@@ -623,5 +624,15 @@
     "done_title": "Message sent.",
     "compact_title_html": "Questions? <em>Write to us.</em>",
     "compact_lede": "A person at Mavelania reads every message and replies within two business days."
+  },
+  "seo": {
+    "home_title": "Mavelania | Handcrafted Leather Bags, Wallets & Card Holders",
+    "all_title": "All Handmade Leather Pieces",
+    "personalize_title": "Personalize Your Leather Piece",
+    "personalize_description": "Make a Mavelania piece yours: initials or a short name, laser engraved or embossed into genuine leather, finished by hand in your chosen colour.",
+    "about_description": "Mavelania makes bags, wallets and card holders by hand from genuine leather. Meet the atelier, how each piece is made, and how to personalize yours.",
+    "contact_description": "Questions about a piece, an order or personalization? Write to Mavelania at info@mavelania.com and the atelier will reply personally.",
+    "faq_description": "Answers about Mavelania leather goods: care, water, shipping, returns, payment, personalization and international orders.",
+    "search_title": "Search"
   }
 }

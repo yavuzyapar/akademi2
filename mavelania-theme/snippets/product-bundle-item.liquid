@@ -13,7 +13,7 @@
   </label>
   <a class="ms-bundle__image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
     {%- if item.featured_image -%}
-      {{ item.featured_image | image_url: width: 320 | image_tag: loading: 'lazy', alt: '' }}
+      {{ item.featured_image | image_url: width: 320 | image_tag: loading: 'lazy', alt: item.title }}
     {%- endif -%}
   </a>
   <span class="ms-bundle__info">
