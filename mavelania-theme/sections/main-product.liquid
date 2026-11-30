@@ -125,6 +125,24 @@
           {% endfor %}
         </div>
       {% endif %}
+
+      {%- comment -%} Wide screens: up to six more photographs of the piece, two by two, beside the buy box. {%- endcomment -%}
+      {%- assign more_count = 0 -%}
+      {%- capture more_tiles -%}
+        {%- for media in product.media -%}
+          {%- if media.media_type != 'image' or media.id == product.featured_media.id -%}{%- continue -%}{%- endif -%}
+          {%- if more_count >= 6 -%}{%- break -%}{%- endif -%}
+          {%- assign more_count = more_count | plus: 1 -%}
+          {%- assign more_index = more_count | plus: 1 -%}
+          {%- capture more_alt -%}{% render 'media-alt', product: product, media: media, index: more_index %}{%- endcapture -%}
+          <button type="button" class="mv-product-more__tile" data-more-media="{{ media.id }}" aria-label="{{ 'products.show_image' | t: index: more_index | escape }}">
+            {{ media | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,600,800', sizes: '(min-width: 1000px) 28vw, 50vw', alt: more_alt | strip }}
+          </button>
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if more_count >= 2 -%}
+        <div class="mv-product-more mv-product-more--{{ more_count }}">{{ more_tiles }}</div>
+      {%- endif -%}
     </div>
 
     <div class="ms-buybox">

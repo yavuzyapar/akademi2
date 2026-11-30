@@ -1408,6 +1408,17 @@
     });
   });
 
+  /* Product page: a photograph in the grid under the main one shows large. */
+  $$('[data-more-media]').forEach(function (tile) {
+    tile.addEventListener('click', function () {
+      var root = tile.closest('[data-product-root]') || document;
+      var thumb = $('.mv-product-thumbs [data-media-id="' + tile.dataset.moreMedia + '"]', root);
+      if (thumb) thumb.click();
+      var main = $('.mv-product-main-media', root);
+      if (main) main.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
   /* Personalization: the "special request" mail carries the product and the
      text typed so far. */
   $$('[data-pers-mail]').forEach(function (link) {

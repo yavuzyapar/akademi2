@@ -220,3 +220,16 @@ body:not([data-page="home"]) .ms-trustbar { border-color: var(--at-ink); backgro
 body:not([data-page="home"]) .ms-footer { border-top: 1px solid var(--at-ink); background: var(--at-surface) !important; background-image: none !important; }
 body:not([data-page="home"]) .ms-footer h2,
 body:not([data-page="home"]) .ms-footer h3 { font-family: var(--ms-mono) !important; font-size: 11.5px !important; font-weight: 600 !important; letter-spacing: .14em !important; text-transform: uppercase; }
+
+/* ── 7 Product gallery fills the space beside the buy box ───────────────── */
+.mv-product-more { display: none; }
+@media (min-width: 1000px) {
+  .mv-product-more { display: grid; grid-column: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 0; }
+  .ms-product .mv-product-gallery:not(:has(.mv-product-thumbs)) .mv-product-more { grid-column: 1 / -1; }
+  :is(.mv-product-more--3, .mv-product-more--5) .mv-product-more__tile:first-child { grid-column: 1 / -1; }
+  .mv-product-more__tile { display: block; padding: 0; overflow: hidden; border: 1px solid var(--at-rule, #cbc1b0); background: var(--at-surface, #e3dccf); cursor: zoom-in; aspect-ratio: 1; }
+  :is(.mv-product-more--3, .mv-product-more--5) .mv-product-more__tile:first-child { aspect-ratio: 2 / 1; }
+  .mv-product-more__tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .mv-product-more__tile:hover img { transform: scale(1.03); }
+  body:not([data-page="home"]) .mv-product-more__tile { border-radius: 0; }
+}
