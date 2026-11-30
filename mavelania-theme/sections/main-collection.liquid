@@ -53,43 +53,45 @@
     endif
   %}
   {%- liquid
-    assign co_img = 'before-footer.webp'
-    assign co_w = 1400
-    assign co_h = 622
+    # The theme's own category photographs (square, 1600 px). A collection
+    # image set in the Shopify admin is used only when the section setting
+    # "Use the collection's own image" is on: several admin images were
+    # small or showed a card with printed numbers.
+    assign co_img = 'cat-all.webp'
+    assign co_w = 1600
+    assign co_h = 1600
+    assign co_pos = '32% 62%'
     assign co_eyebrow = 'collections.co_eyebrow_all' | t
     if coll_key contains 'phone case'
-      assign co_img = 'phone-case-model-new.webp'
-      assign co_w = 1086
-      assign co_h = 1448
+      assign co_img = 'cat-cases.webp'
+      assign co_h = 1116
+      assign co_pos = '45% 55%'
       assign co_eyebrow = 'collections.co_eyebrow_cases' | t
     elsif coll_key contains 'accessor'
-      assign co_img = 'look-heart-1.webp'
-      assign co_w = 900
-      assign co_h = 900
+      assign co_img = 'cat-accessories.webp'
+      assign co_h = 1505
+      assign co_pos = '55% 50%'
       assign co_eyebrow = 'collections.co_eyebrow_acc' | t
     elsif coll_key contains 'card'
-      assign co_img = 'collection-hero-cardholders.webp'
-      assign co_w = 1888
-      assign co_h = 833
+      assign co_img = 'cat-cards.webp'
+      assign co_pos = '62% 62%'
       assign co_eyebrow = 'collections.co_eyebrow_cards' | t
     elsif coll_key contains 'wallet' or coll_key contains 'purse'
-      assign co_img = 'women-leather-wallet-model.webp'
-      assign co_w = 1023
-      assign co_h = 1537
+      assign co_img = 'cat-wallets.webp'
+      assign co_pos = '40% 52%'
       assign co_eyebrow = 'collections.co_eyebrow_wallets' | t
     elsif coll_key contains 'bag'
-      assign co_img = 'collection-bag-bordeaux.webp'
-      assign co_w = 1023
-      assign co_h = 1537
+      assign co_img = 'cat-bags.webp'
+      assign co_pos = '50% 58%'
       assign co_eyebrow = 'collections.co_eyebrow_bags' | t
     endif
   -%}
   <header class="ms-cohero">
     <div class="ms-cohero__media">
-      {%- if collection.image -%}
-        {{ collection.image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600,900,1200,1600', sizes: '(max-width: 900px) 100vw, 50vw', alt: collection.title }}
+      {%- if collection.image and section.settings.use_collection_image -%}
+        {{ collection.image | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600,900,1200,1600,2000', sizes: '(max-width: 900px) 100vw, 55vw', alt: collection.title }}
       {%- else -%}
-        <img src="{{ co_img | asset_url }}" alt="{{ hero_title | escape }}" width="{{ co_w }}" height="{{ co_h }}" fetchpriority="high">
+        <img src="{{ co_img | asset_url }}" alt="{{ hero_title | escape }}" width="{{ co_w }}" height="{{ co_h }}" fetchpriority="high" style="object-position: {{ co_pos }}">
       {%- endif -%}
     </div>
     <div class="ms-cohero__copy">
@@ -253,5 +255,5 @@
 })();
 </script>
 {% schema %}
-{"name":"Collection products","settings":[{"type":"range","id":"products_per_page","min":12,"max":48,"step":4,"default":48,"label":"Products per page","info":"Sold-out pieces are listed after the pieces in stock on each page; keep this high so they come last in the whole collection."}]}
+{"name":"Collection products","settings":[{"type":"checkbox","id":"use_collection_image","label":"Use the collection's own image in the header","default":false,"info":"Off: the theme's category photograph. Use a wide photo of at least 2000 px without cards or printed numbers."},{"type":"range","id":"products_per_page","min":12,"max":48,"step":4,"default":48,"label":"Products per page","info":"Sold-out pieces are listed after the pieces in stock on each page; keep this high so they come last in the whole collection."}]}
 {% endschema %}

@@ -10,12 +10,35 @@
       {% unless collection.handle == 'frontpage' or collection.all_products_count == 0 %}
         <article class="mv-product-card">
           <a href="{{ collection.url }}">
-            <span class="mv-card-image">
-              {% if collection.image %}
-                {{ collection.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '320,480,640,900', sizes: '(max-width: 700px) 46vw, 23vw', alt: collection.title }}
-              {% elsif collection.products.first.featured_image %}
-                {{ collection.products.first.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '320,480,640,900', sizes: '(max-width: 700px) 46vw, 23vw', alt: collection.title }}
-              {% endif %}
+            {%- liquid
+              assign lc_key = collection.handle | append: ' ' | append: collection.title | downcase
+              assign lc_img = ''
+              assign lc_pos = '50% 50%'
+              if lc_key contains 'phone case'
+                assign lc_img = 'cat-cases.webp'
+                assign lc_pos = '42% 55%'
+              elsif lc_key contains 'accessor'
+                assign lc_img = 'cat-accessories.webp'
+                assign lc_pos = '45% 50%'
+              elsif lc_key contains 'card'
+                assign lc_img = 'cat-cards.webp'
+                assign lc_pos = '62% 60%'
+              elsif lc_key contains 'wallet' or lc_key contains 'purse'
+                assign lc_img = 'cat-wallets.webp'
+                assign lc_pos = '42% 50%'
+              elsif lc_key contains 'bag'
+                assign lc_img = 'cat-bags.webp'
+              elsif collection.handle == 'all'
+                assign lc_img = 'cat-all.webp'
+                assign lc_pos = '28% 60%'
+              endif
+            -%}
+            <span class="mv-card-image ms-lc__image">
+              {%- if lc_img != blank -%}
+                <img src="{{ lc_img | asset_url }}" alt="{{ collection.title | escape }}" width="1600" height="1600" loading="lazy" decoding="async" style="object-position: {{ lc_pos }}">
+              {%- elsif collection.products.first.featured_image -%}
+                {{ collection.products.first.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480,640,900,1200', sizes: '(max-width: 700px) 92vw, 30vw', alt: collection.title }}
+              {%- endif -%}
             </span>
             <h2>{{ collection.title }}</h2>
           </a>

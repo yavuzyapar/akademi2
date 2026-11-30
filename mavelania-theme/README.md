@@ -307,6 +307,15 @@ eski `men-leather-briefcase-model.webp` dosyası temada duruyor, kullanılmıyor
 
 Telefondaki menü (sol üstteki üç çizgi) de aynı dilde: taş zemin, büyük harfli başlıklar, kategoriler mono yazıyla girintili, altta koyu zeytin bantta ülke seçimi, giriş, favoriler, SSS ve e-posta (`assets/mavelania-atelier.css`, bölüm 14).
 
+## Kategori görselleri
+
+Koleksiyon başlıkları, açılır menü ve tüm koleksiyonlar sayfası temanın kendi kategori
+fotoğraflarını kullanır (`assets/cat-all.webp`, `cat-bags`, `cat-wallets`, `cat-cards`,
+`cat-cases`, `cat-accessories`; Higgsfield arşivinden, 1600 px, kart veya yazı yok, yüz kırpılmış).
+Shopify yönetiminde koleksiyona yüklenen görsel yalnızca koleksiyon bölümündeki
+"Use the collection's own image in the header" açılırsa gösterilir; yönetimdeki mevcut
+görsellerin bazıları küçüktü ya da üzerinde numaralı bir kart vardı.
+
 ## SEO
 
 Her sayfa tek bir başlık, açıklama ve canonical adres üretir; aynı değerler

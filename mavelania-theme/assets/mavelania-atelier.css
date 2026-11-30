@@ -563,3 +563,24 @@ nav.mv-mobile-menu .mv-mobile-menu-footer [data-favorites-count] { display: inli
 @supports (padding-top: env(safe-area-inset-top)) {
   .ms-header-wrap:has(.ms-header.is-stuck) .ms-header { padding-top: env(safe-area-inset-top, 0px); }
 }
+
+/* ── 16 Category photographs: square corners, frames that never leave a gap */
+.ms-cohero__media { overflow: hidden; }
+.ms-cohero__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ms-mega__image, .ms-mega__image img, .ms-mega__cat { border-radius: 0 !important; }
+.ms-mega__image { display: block; overflow: hidden; aspect-ratio: 4 / 5; }
+.ms-mega__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ms-mega__cats { min-width: 0; }
+.ms-mega__cat { min-width: 0; }
+.ms-mega__name { font-family: var(--ms-serif) !important; font-weight: 800 !important; text-transform: uppercase; }
+.ms-lc__image { display: block; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 0 !important; background: var(--mv-paper); }
+.ms-lc__image img { display: block; width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 0 !important; }
+/* All collections: a grid of portrait photographs with large names */
+.mv-about .mv-featured-grid:has(.ms-lc__image) { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)) !important; gap: clamp(14px, 2vw, 28px) !important; width: min(100% - 2 * var(--ms-gutter, 20px), var(--ms-max, 1320px)) !important; max-width: none !important; margin-inline: auto !important; }
+.mv-about .mv-featured-grid:has(.ms-lc__image) .mv-product-card { width: auto !important; max-width: none !important; margin: 0 !important; }
+.mv-about .mv-featured-grid:has(.ms-lc__image) .mv-product-card a { display: block; color: var(--mv-ink); text-decoration: none; }
+.mv-about .mv-featured-grid:has(.ms-lc__image) h2 { margin: 10px 0 0 !important; padding-bottom: 8px; border-bottom: 1px solid var(--mv-ink); font: 800 clamp(1.6rem, 2.4vw, 2.2rem)/.95 var(--ms-serif) !important; text-transform: uppercase; }
+.mv-about .mv-featured-grid:has(.ms-lc__image) .mv-product-card a:hover img { transform: scale(1.03); }
+.ms-lc__image img { transition: transform .5s ease; }
+.mv-about:has(.ms-lc__image) { width: 100% !important; max-width: none !important; padding-inline: 0 !important; }
+.mv-about:has(.ms-lc__image) .mv-about-hero { width: min(100% - 2 * var(--ms-gutter, 20px), var(--ms-max, 1320px)) !important; max-width: none !important; margin-inline: auto !important; text-align: left; }

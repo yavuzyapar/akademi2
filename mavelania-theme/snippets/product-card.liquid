@@ -16,7 +16,7 @@
 {%- endcomment -%}
 {%- liquid
   assign heading_tag = heading | default: 'h3'
-  assign img_sizes = sizes | default: '(max-width: 700px) 46vw, (max-width: 1200px) 30vw, 22vw'
+  assign img_sizes = sizes | default: '(max-width: 700px) 60vw, (max-width: 1200px) 32vw, 24vw'
   assign card_url = product.url
   if within != blank
     assign card_url = product.url | within: within
@@ -81,14 +81,14 @@
     <a class="ms-card__image" href="{{ card_url }}" tabindex="-1" aria-hidden="true" data-card-link>
       {%- if product.featured_image -%}
         {%- if eager -%}
-          {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'eager', widths: '240,360,480,640,900', sizes: img_sizes, alt: card_alt, class: 'ms-card__img' }}
+          {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'eager', widths: '240,360,480,640,900,1200', sizes: img_sizes, alt: card_alt, class: 'ms-card__img' }}
         {%- else -%}
-          {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '240,360,480,640,900', sizes: img_sizes, alt: card_alt, class: 'ms-card__img' }}
+          {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '240,360,480,640,900,1200', sizes: img_sizes, alt: card_alt, class: 'ms-card__img' }}
         {%- endif -%}
         {%- if card_look != blank -%}
           <img class="ms-card__img ms-card__img--hover ms-card__img--look" src="{{ card_look | asset_url }}" alt="{{ 'film.look_label' | t: n: 1, title: product.title | escape }}" width="900" height="900" loading="lazy" decoding="async">
         {%- elsif second_image -%}
-          {{ second_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '240,360,480,640,900', sizes: img_sizes, alt: card_alt2, class: 'ms-card__img ms-card__img--hover' }}
+          {{ second_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '240,360,480,640,900,1200', sizes: img_sizes, alt: card_alt2, class: 'ms-card__img ms-card__img--hover' }}
         {%- endif -%}
       {%- endif -%}
     </a>

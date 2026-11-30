@@ -58,7 +58,7 @@
           <span class="ms-bundle__check is-locked" aria-hidden="true">{% render 'icon', name: 'check' %}</span>
           <span class="ms-bundle__image">
             {%- if product.featured_image -%}
-              {{ product.featured_image | image_url: width: 320 | image_tag: loading: 'lazy', alt: product.title }}
+              {{ product.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '240,320,480,640', sizes: '(max-width: 700px) 40vw, 300px', alt: product.title }}
             {%- endif -%}
           </span>
           <span class="ms-bundle__info">

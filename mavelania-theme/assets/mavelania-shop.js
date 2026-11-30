@@ -1238,8 +1238,10 @@
           if (mainPrice) mainPrice.textContent = money(variant.price);
           if (mainVariant) mainVariant.textContent = variant.title && variant.title !== 'Default Title' ? variant.title : '';
           if (mainImage && variant.featured_image && variant.featured_image.src) {
-            mainImage.removeAttribute('srcset');
-            mainImage.src = variant.featured_image.src + (variant.featured_image.src.indexOf('?') > -1 ? '&' : '?') + 'width=320';
+            // The picture of the chosen colour, sharp on retina screens.
+            var base = variant.featured_image.src + (variant.featured_image.src.indexOf('?') > -1 ? '&' : '?');
+            mainImage.srcset = [240, 320, 480, 640].map(function (w) { return base + 'width=' + w + ' ' + w + 'w'; }).join(', ');
+            mainImage.src = base + 'width=640';
           }
         }
         optional.forEach(function (item) {
