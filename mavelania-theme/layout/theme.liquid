@@ -58,7 +58,8 @@
     {% endif %}
     <link rel="canonical" href="{{ seo_canonical }}">
 
-    {%- if settings.favicon != blank -%}
+    {%- comment -%} The setting can point at an image that no longer exists in Files; image_url then fails, so it is used only when it resolves. {%- endcomment -%}
+    {%- if settings.favicon != blank and settings.favicon.src != blank -%}
       <link
         rel="icon"
         type="image/png"

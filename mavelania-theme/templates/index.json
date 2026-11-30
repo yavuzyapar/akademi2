@@ -10,11 +10,13 @@
     },
     "contact": {
       "type": "contact-us",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     }
   },
   "order": [
     "main",
-    "trust"
+    "trust",
+    "contact"
   ]
 }
