@@ -43,8 +43,8 @@
       >
     {%- endif -%}
 
-    <link rel="preload" as="font" type="font/woff2" href="{{ 'font-jost-v-l.woff2' | asset_url }}" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="{{ 'font-cormorant-garamond-v-l.woff2' | asset_url }}" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="{{ 'font-archivo-v-l.woff2' | asset_url }}" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="{{ 'font-big-shoulders-v-l.woff2' | asset_url }}" crossorigin>
     {% render 'fonts' %}
 
     <title>{{ page_title }}{% if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} &ndash; {{ current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
@@ -137,6 +137,9 @@
 
     {%- comment -%} Storefront layer: header, product cards, bag drawer, home sections. {%- endcomment -%}
     {{ 'mavelania-shop.css' | asset_url | stylesheet_tag }}
+
+    {%- comment -%} Atelier layer: type everywhere, layout on every page but the home page. {%- endcomment -%}
+    {{ 'mavelania-atelier.css' | asset_url | stylesheet_tag }}
 
     <script
       src="{{ 'mavelania-colors.js' | asset_url }}"

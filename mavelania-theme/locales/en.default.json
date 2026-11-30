@@ -71,7 +71,14 @@
     "filter_price": "Price",
     "filter_availability": "Availability",
     "pagination": "Pagination",
-    "no_results": "No products match your filters."
+    "no_results": "No products match your filters.",
+    "co_eyebrow_all": "Genuine leather · Made by hand",
+    "co_eyebrow_bags": "Carried every day",
+    "co_eyebrow_wallets": "Always with you",
+    "co_eyebrow_cards": "The smallest piece",
+    "co_eyebrow_cases": "Leather for your phone",
+    "co_eyebrow_acc": "The finishing touch",
+    "co_browse": "See the pieces"
   },
   "errors": {
     "back_home": "Return home",

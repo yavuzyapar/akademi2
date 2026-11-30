@@ -1,0 +1,222 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Mavelania · Atelier layer
+   A workshop look: a tall condensed display face in capitals (Big Shoulders),
+   a plain grotesque for reading (Archivo), monospaced labels (IBM Plex Mono),
+   square corners and hairline rules on a warm parchment ground.
+
+   What stays Mavelania: the logo and its script wordmark, the warm leather
+   palette (parchment, espresso, caramel), Cormorant italic for the brand's
+   own voice (quotes, the second half of a heading), the films and
+   personalization.
+
+   Type applies to every page. Layout applies to every page except the home
+   page (body[data-page="home"]), which keeps its own design.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --ms-serif: 'Big Shoulders', 'Arial Narrow', Arial, sans-serif;
+  --ms-sans: 'Archivo', Arial, sans-serif;
+  --ms-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --ms-voice: 'Cormorant Garamond', Georgia, serif;
+  --at-bg: #ece6da;
+  --at-surface: #e3dccf;
+  --at-ink: #1d1714;
+  --at-soft: #3d332c;
+  --at-muted: #6b5d50;
+  --at-rule: #cbc1b0;
+  --at-border: #a99c88;
+  --at-band: #2b1f18;
+  --at-band-ink: #ece6da;
+  --at-accent: #a96f35;
+}
+
+/* ── 1 Type, every page ─────────────────────────────────────────────────── */
+body { font-family: var(--ms-sans); }
+h1, h2, h3, h4 { font-family: var(--ms-serif); }
+
+:is(.ms-heading, .ms-open__title, .ms-chapter__title, .ms-house__title, .ms-contact__title, .ms-pzband__title,
+    .ms-pzx__title, .ms-also__title, .ms-cohero__title, .ms-ab__title, .ms-ab__h2, .ms-pz__subhead,
+    .ms-bespoke__title, .ms-belief__title, .ms-feature__title h2, .ms-buybox h1, .ms-shophead__title,
+    .ms-faq h2, .ms-upright__title, .ms-contact-more h2, .mv-search-page h1, .mv-page h1, .mv-cart h1, .mv-about h1, .mv-about h2, .ms-section__head h2, .ms-info h2) {
+  font-family: var(--ms-serif) !important;
+  font-style: normal;
+  font-weight: 800 !important;
+  letter-spacing: .005em !important;
+  line-height: .96 !important;
+  text-transform: uppercase;
+}
+:is(.ms-chapter__num, .ms-ab__num, .ms-pzx__num) { font-family: var(--ms-serif) !important; font-weight: 700 !important; font-style: normal; }
+
+/* Mavelania's own voice: the italic half of a heading, quotes and lines */
+:is(.ms-heading, .ms-open__title, .ms-chapter__title, .ms-contact__title, .ms-pzx__title, .ms-ab__title, .ms-ab__h2, .ms-house__title) em,
+:is(.ms-ab__quote, .ms-ab__more, .ms-pz__line, .ms-pzx__note, .ms-belief__quote, .ms-pzx__col em) {
+  font-family: var(--ms-voice) !important;
+  font-style: italic;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
+/* Labels in mono, actions in a firm grotesque */
+.ms-eyebrow { font-family: var(--ms-mono) !important; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.ms-button { font-family: var(--ms-sans); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.ms-nav a, .ms-header__nav a, .mv-nav-left a { font-family: var(--ms-sans); font-weight: 600; }
+.ms-card__title { font-family: var(--ms-sans) !important; font-weight: 700 !important; letter-spacing: .02em; text-transform: uppercase; }
+.ms-card__type, .ms-card__kind, .ms-card__leather { font-family: var(--ms-mono); }
+.ms-house__title { font-size: clamp(1.6rem, 2.6vw, 2.4rem) !important; }
+
+/* ── 2 Layout, every page but home ──────────────────────────────────────── */
+body:not([data-page="home"]) {
+  --ms-radius: 0px;
+  --tone-radius: 0px;
+  --tone-bg: var(--at-bg) !important;
+  --tone-ink: var(--at-ink) !important;
+  --tone-soft: var(--at-soft) !important;
+  --tone-muted: var(--at-muted) !important;
+  --tone-line: var(--at-rule) !important;
+  --tone-accent: var(--at-accent) !important;
+  --ms-line: var(--at-rule);
+  --ms-cta: var(--at-ink) !important;
+  --ms-cta-hover: var(--at-accent) !important;
+  --ms-cta-ink: var(--at-bg) !important;
+  background: var(--at-bg) !important;
+  color: var(--at-ink);
+}
+body:not([data-page="home"]) main,
+body:not([data-page="home"]) main :is(section, article, header, .ms-section, [data-chapter]):not(.ms-pzx):not(.ms-contact__intro):not(.ms-ab__statement) { background-color: transparent; }
+body:not([data-page="home"]) main { background: var(--at-bg); }
+
+/* square corners throughout, round things stay round */
+body:not([data-page="home"]) :is(main, .ms-drawer, .ms-quick) *:not(svg):not(svg *):not([class*="dot"]):not(.ms-swatch):not(.ms-card__favorite):not(.ms-buybox__favorite):not([class*="__icon"]):not(.ms-pzx__colors *):not(.ms-pzband__mark):not([class*="avatar"]):not(.ms-carousel__arrow):not(.ms-pstory__arrow) {
+  border-radius: 0 !important;
+}
+body:not([data-page="home"]) :is(.ms-film, .ms-card, .ms-card__media, .ms-pstory, .ms-pstory__look, .ms-contact__card, .ms-ab__company-card, .ms-pz__try-grid) { box-shadow: none !important; }
+
+/* buttons: solid espresso, square, capitals */
+body:not([data-page="home"]) main .ms-button { min-height: 48px; border-radius: 0; font-size: 12.5px; }
+body:not([data-page="home"]) main .ms-button--primary { border-color: var(--at-ink); background: var(--at-ink); color: var(--at-bg); }
+body:not([data-page="home"]) main .ms-button--primary:hover { border-color: var(--at-accent); background: var(--at-accent); color: #fff; }
+body:not([data-page="home"]) main .ms-button--outline { border: 1px solid var(--at-ink); background: transparent; color: var(--at-ink); }
+body:not([data-page="home"]) main .ms-button--outline:hover { background: var(--at-ink); color: var(--at-bg); }
+
+/* breadcrumbs and small print in mono */
+body:not([data-page="home"]) .ms-breadcrumb,
+body:not([data-page="home"]) .ms-breadcrumb a { font-family: var(--ms-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--at-muted); }
+
+/* ── 3 Product cards (collections, search, related) ─────────────────────── */
+body:not([data-page="home"]) .ms-card { border: 0; background: transparent; }
+body:not([data-page="home"]) .ms-card__media { background: var(--at-surface); }
+body:not([data-page="home"]) .ms-card__body { gap: 3px; padding: 12px 0 0; border-top: 0; background: transparent; }
+body:not([data-page="home"]) .ms-card__body::before,
+body:not([data-page="home"]) .ms-card__body::after { display: none; }
+body:not([data-page="home"]) .ms-card__title { font-size: 13.5px; line-height: 1.3; }
+body:not([data-page="home"]) .ms-card__title a { color: var(--at-ink); }
+body:not([data-page="home"]) .ms-card__type { order: 3; color: var(--at-muted); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
+body:not([data-page="home"]) .ms-card__price { font-family: var(--ms-sans); font-weight: 600; font-size: 14px; }
+body:not([data-page="home"]) .ms-card__price s,
+body:not([data-page="home"]) .ms-card__price del { color: #9e2b25; font-weight: 400; }
+body:not([data-page="home"]) .ms-card:hover .ms-card__media { box-shadow: none; transform: none; }
+body:not([data-page="home"]) .ms-badge { border-radius: 0; font-family: var(--ms-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+body:not([data-page="home"]) .ms-badge--sale { background: var(--at-accent); color: #fff; }
+body:not([data-page="home"]) .ms-badge--new { background: var(--at-bg); color: var(--at-ink); }
+body:not([data-page="home"]) .ms-grid--collection { column-gap: clamp(14px, 1.8vw, 24px); row-gap: clamp(28px, 3vw, 44px); }
+
+/* ── 4 Collection: split header ─────────────────────────────────────────── */
+.ms-cohero { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 calc(-1 * var(--ms-gutter, 16px)) clamp(18px, 2.4vw, 30px); border-bottom: 1px solid var(--at-ink); }
+.ms-cohero__media { position: relative; min-height: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--at-surface); }
+.ms-cohero__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.ms-cohero__copy { display: grid; align-content: center; justify-items: start; gap: 14px; padding: clamp(24px, 4vw, 64px) var(--ms-gutter, 16px); }
+.ms-cohero__eyebrow { margin: 6px 0 0; color: var(--at-ink); font: 600 12px/1.3 var(--ms-mono); letter-spacing: .16em; text-transform: uppercase; }
+.ms-cohero__title { max-width: 100%; margin: 0; color: var(--at-ink); overflow-wrap: anywhere; font-size: clamp(2.8rem, 5.6vw, 5.8rem) !important; font-weight: 900 !important; line-height: .9 !important; }
+.ms-cohero__text { max-width: 44ch; margin: 0; color: var(--at-soft); font: 400 clamp(15px, 1.2vw, 17.5px)/1.6 var(--ms-sans); }
+.ms-cohero__link { margin-top: 8px; padding-bottom: 4px; border-bottom: 2px solid var(--at-accent); color: var(--at-ink); font: 600 12px/1 var(--ms-mono); letter-spacing: .14em; text-transform: uppercase; }
+@media (min-width: 900px) {
+  .ms-cohero { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); min-height: clamp(380px, 56vh, 600px); }
+  .ms-cohero__media { aspect-ratio: auto; }
+  .ms-cohero__copy { padding-inline: clamp(32px, 4.5vw, 80px); }
+}
+.ms-collection .ms-shophead { display: none; }
+.ms-collection .ms-catnav { gap: 0 22px; border: 0; }
+.ms-collection .ms-catnav a { padding: 8px 0; border: 0 !important; border-bottom: 2px solid transparent !important; background: none !important; color: var(--at-muted) !important; font: 600 12px/1 var(--ms-mono); letter-spacing: .12em; text-transform: uppercase; }
+.ms-collection .ms-catnav a[aria-current="page"] { border-bottom-color: var(--at-ink) !important; color: var(--at-ink) !important; }
+body:not([data-page="home"]) .mv-collection-toolbar select,
+body:not([data-page="home"]) .mv-collection-toolbar summary { border: 1px solid var(--at-ink) !important; background: transparent !important; font: 600 12px/1 var(--ms-mono); letter-spacing: .1em; text-transform: uppercase; }
+
+/* ── 5 Product page ─────────────────────────────────────────────────────── */
+body[data-page="product"] .ms-buybox h1 { font-size: clamp(2.6rem, 4.4vw, 4rem) !important; margin-top: 4px; }
+body[data-page="product"] .ms-buybox > .ms-eyebrow { color: var(--at-muted); }
+body[data-page="product"] .ms-buybox__price { font-family: var(--ms-sans); font-weight: 600; }
+body[data-page="product"] .mv-product-main-media,
+body[data-page="product"] .mv-product-thumbs button { border: 1px solid var(--at-rule); background: var(--at-surface); }
+body[data-page="product"] .mv-product-thumbs button[aria-current="true"] { border-color: var(--at-ink); }
+body[data-page="product"] .ms-swatch { border-radius: 0 !important; outline-offset: 2px; }
+body[data-page="product"] :is(.ms-buybox__favorite) { border-radius: 0 !important; }
+body[data-page="product"] .ms-specs { border-top: 1px solid var(--at-ink); }
+body[data-page="product"] .ms-specs > div,
+body[data-page="product"] .ms-specs dt,
+body[data-page="product"] .ms-specs dd { font-family: var(--ms-sans); }
+body[data-page="product"] .ms-specs dt { color: var(--at-muted); font-family: var(--ms-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
+body[data-page="product"] .ms-accordion--boxed { border: 0 !important; background: transparent !important; }
+body[data-page="product"] .ms-accordion details { border: 0; border-bottom: 1px solid var(--at-ink); background: transparent; }
+body[data-page="product"] .ms-accordion details:first-of-type { border-top: 1px solid var(--at-ink); }
+body[data-page="product"] .ms-accordion summary { padding-block: 18px; font: 700 13px/1.2 var(--ms-sans); letter-spacing: .08em; text-transform: uppercase; }
+body[data-page="product"] .ms-accordion summary .ms-icon:first-child { display: none; }
+body[data-page="product"] .ms-assure { border: 1px solid var(--at-ink) !important; background: transparent !important; }
+body[data-page="product"] .ms-stickybar { border-top: 1px solid var(--at-ink); background: var(--at-bg); }
+body[data-page="product"] .ms-related .ms-heading,
+body[data-page="product"] .ms-recent .ms-heading { font-size: clamp(2rem, 3.4vw, 3rem); }
+
+/* the buy buttons: solid espresso like every other action */
+body[data-page="product"] .ms-buyform__add,
+body[data-page="product"] .mv-mobile-buybar .ms-button--cta,
+body[data-page="product"] .ms-stickybar .ms-button,
+body[data-page="product"] .ms-bundle .ms-button { border-color: var(--at-ink) !important; background: var(--at-ink) !important; color: var(--at-bg) !important; }
+body[data-page="product"] .ms-buyform__now { border: 1px solid var(--at-ink) !important; background: transparent !important; color: var(--at-ink) !important; }
+body[data-page="product"] :is(.ms-buyform__add, .ms-buyform__now):hover { border-color: var(--at-accent) !important; background: var(--at-accent) !important; color: #fff !important; }
+
+body[data-page="product"] [data-mobile-add] { border-radius: 0 !important; background: var(--at-ink) !important; color: var(--at-bg) !important; box-shadow: none !important; font-family: var(--ms-sans); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+body:not([data-page="home"]) .ms-button--cta { box-shadow: none !important; }
+
+/* ── 6 Personalize, About, Contact: a dark espresso band where there is one ─ */
+body:not([data-page="home"]) .ms-pzx { background: var(--at-band); }
+body:not([data-page="home"]) .ms-ab__statement { background: var(--at-band); }
+body:not([data-page="home"]) .ms-ab__statement .ms-ab__quote { color: var(--at-band-ink); }
+body:not([data-page="home"]) .ms-ab__statement .ms-ab__sign { color: #d9a764; }
+body:not([data-page="home"]) .ms-ab__make { background: var(--at-surface); }
+body:not([data-page="home"]) .ms-ab__cats a { border: 1px solid var(--at-ink); background: transparent; font: 600 12px/1 var(--ms-mono); letter-spacing: .1em; text-transform: uppercase; }
+body:not([data-page="home"]) .ms-ab__cats a:hover { background: var(--at-ink); color: var(--at-bg); }
+body:not([data-page="home"]) .ms-ab__title { font-size: clamp(3rem, 6.4vw, 6rem) !important; max-width: 12ch; }
+body:not([data-page="home"]) .ms-ab__h2 { font-size: clamp(2.2rem, 3.8vw, 3.6rem) !important; }
+body:not([data-page="home"]) .ms-ab__belief { padding-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--at-ink); }
+body:not([data-page="home"]) .ms-ab__beliefs { gap: clamp(40px, 5vw, 72px); }
+body:not([data-page="home"]) .ms-ab__facts li,
+body:not([data-page="home"]) .ms-pz__badges li { border-color: var(--at-ink); background: transparent; font-family: var(--ms-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; }
+body:not([data-page="home"]) .ms-ab__company-card { border: 1px solid var(--at-ink); background: transparent; }
+body:not([data-page="home"]) .ms-ab__registry a { border-color: var(--at-ink); font-family: var(--ms-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+body:not([data-page="home"]) .ms-pz__hero .ms-heading { font-size: clamp(3.2rem, 7vw, 6.6rem) !important; }
+body:not([data-page="home"]) .ms-pzx__title { font-size: clamp(2.6rem, 5vw, 4.8rem) !important; max-width: 16ch; }
+body:not([data-page="home"]) .ms-pzx__col h3 { font-family: var(--ms-serif); font-weight: 800; font-size: clamp(1.6rem, 2.4vw, 2.2rem); text-transform: uppercase; letter-spacing: .01em; }
+
+/* contact card: square, hairlines, espresso panel */
+body:not([data-page="home"]) .ms-contact__card { border: 1px solid var(--at-ink); background: var(--at-bg); }
+body:not([data-page="home"]) .ms-contact__intro { background: var(--at-band); }
+body:not([data-page="home"]) .ms-contact__intro::after { border-radius: 0; }
+body:not([data-page="home"]) .ms-contact__field input,
+body:not([data-page="home"]) .ms-contact__field textarea { border: 1px solid var(--at-border); background: #f6f2ea; }
+body:not([data-page="home"]) .ms-contact__field input:focus,
+body:not([data-page="home"]) .ms-contact__field textarea:focus { border-color: var(--at-ink); box-shadow: none; }
+body:not([data-page="home"]) .ms-contact__field label,
+body:not([data-page="home"]) .ms-contact__topics legend { font-family: var(--ms-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+body:not([data-page="home"]) .ms-contact__chip span { border-color: var(--at-ink); background: transparent; font-family: var(--ms-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+body:not([data-page="home"]) .ms-contact__chip input:checked + span { border-color: var(--at-ink); background: var(--at-ink); color: var(--at-bg); }
+body:not([data-page="home"]) .ms-contact__mail { border-radius: 0; }
+body:not([data-page="home"]) .ms-contact-more__links a { border-color: var(--at-ink); font-family: var(--ms-mono); text-transform: uppercase; }
+
+/* trust strip above the footer */
+body:not([data-page="home"]) .ms-trust,
+body:not([data-page="home"]) .ms-trustbar { border-color: var(--at-ink); background: transparent; }
+
+/* footer: parchment with a firm top rule (the logo is dark, so the band stays light) */
+body:not([data-page="home"]) .ms-footer { border-top: 1px solid var(--at-ink); background: var(--at-surface) !important; background-image: none !important; }
+body:not([data-page="home"]) .ms-footer h2,
+body:not([data-page="home"]) .ms-footer h3 { font-family: var(--ms-mono) !important; font-size: 11.5px !important; font-weight: 600 !important; letter-spacing: .14em !important; text-transform: uppercase; }

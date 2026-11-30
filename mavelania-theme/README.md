@@ -144,6 +144,14 @@ hazırlanır); en altta iletişim formu. Ürün listesi ve canlı önizleme kald
 Tarayıcı çubuğu başlık rengine boyanır (`theme-color` #f6f1e7) ve sayfanın arkası aynı renktir; iPhone'da sayfa en
 üstte esneyip arkasındaki boşluğu göstermez. Böylece kaydırırken başlığın üstünde açık renkli bir şerit kalmaz.
 
+## Atölye görünümü (`assets/mavelania-atelier.css`)
+
+Yazı tipleri her sayfada: başlıklar **Big Shoulders** (dar, kalın, büyük harf), metin **Archivo**, etiketler
+**IBM Plex Mono**; Mavelania'nın kendi sesi olarak alıntılar ve başlıkların italik ikinci yarısı Cormorant italik kalır.
+Ana sayfa dışındaki tüm sayfalarda düzen: sıcak parşömen zemin, keskin köşeler, ince çizgiler, koyu espresso düğmeler ve
+bantlar; koleksiyon sayfası bölünmüş başlıkla açılır (solda fotoğraf, sağda büyük başlık); ürün sayfasında büyük
+başlık, kare renk seçicileri, çizgili açılır bölümler. Logo ve el yazısı "Mavelania" olduğu gibi kalır.
+
 ## Ürün görselleri ve sıralama
 
 - **Alt metin:** her ürün görseli ürün adını taşır (`snippets/media-alt.liquid`): yönetim panelinde ürün adını içeren bir

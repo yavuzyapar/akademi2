@@ -52,13 +52,57 @@
       endif
     endif
   %}
-  <header class="ms-shophead">
-    <nav class="ms-breadcrumb" aria-label="{{ 'general.breadcrumb' | t | escape }}">
-      <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">{{ hero_title }}</span>
-    </nav>
-    <h1 class="ms-shophead__title">{{ hero_title }}</h1>
+  {%- liquid
+    assign co_img = 'before-footer.webp'
+    assign co_w = 1400
+    assign co_h = 622
+    assign co_eyebrow = 'collections.co_eyebrow_all' | t
+    if coll_key contains 'phone case'
+      assign co_img = 'phone-case-model-new.webp'
+      assign co_w = 1086
+      assign co_h = 1448
+      assign co_eyebrow = 'collections.co_eyebrow_cases' | t
+    elsif coll_key contains 'accessor'
+      assign co_img = 'look-heart-1.webp'
+      assign co_w = 900
+      assign co_h = 900
+      assign co_eyebrow = 'collections.co_eyebrow_acc' | t
+    elsif coll_key contains 'card'
+      assign co_img = 'collection-hero-cardholders.webp'
+      assign co_w = 1888
+      assign co_h = 833
+      assign co_eyebrow = 'collections.co_eyebrow_cards' | t
+    elsif coll_key contains 'wallet' or coll_key contains 'purse'
+      assign co_img = 'women-leather-wallet-model.webp'
+      assign co_w = 1023
+      assign co_h = 1537
+      assign co_eyebrow = 'collections.co_eyebrow_wallets' | t
+    elsif coll_key contains 'bag'
+      assign co_img = 'collection-bag-bordeaux.webp'
+      assign co_w = 1023
+      assign co_h = 1537
+      assign co_eyebrow = 'collections.co_eyebrow_bags' | t
+    endif
+  -%}
+  <header class="ms-cohero">
+    <div class="ms-cohero__media">
+      {%- if collection.image -%}
+        {{ collection.image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600,900,1200,1600', sizes: '(max-width: 900px) 100vw, 50vw', alt: collection.title }}
+      {%- else -%}
+        <img src="{{ co_img | asset_url }}" alt="{{ hero_title | escape }}" width="{{ co_w }}" height="{{ co_h }}" fetchpriority="high">
+      {%- endif -%}
+    </div>
+    <div class="ms-cohero__copy">
+      <nav class="ms-breadcrumb" aria-label="{{ 'general.breadcrumb' | t | escape }}">
+        <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ hero_title }}</span>
+      </nav>
+      <p class="ms-cohero__eyebrow">{{ co_eyebrow }}</p>
+      <h1 class="ms-cohero__title">{{ hero_title | escape | replace: '/', '/<wbr>' }}</h1>
+      {%- if hero_description != blank -%}<p class="ms-cohero__text">{{ hero_description | truncatewords: 40 }}</p>{%- endif -%}
+      <a class="ms-cohero__link" href="#CollectionGrid">{{ 'collections.co_browse' | t }} <span aria-hidden="true">↓</span></a>
+    </div>
   </header>
 
   {%- comment -%} Jump straight to another category without going back to the menu. {%- endcomment -%}
@@ -151,7 +195,7 @@
 
   {% paginate collection.products by section.settings.products_per_page %}
     {%- comment -%} Pieces in stock first, sold-out pieces after them, each group in the chosen order. {%- endcomment -%}
-    <div class="ms-grid ms-grid--collection">
+    <div class="ms-grid ms-grid--collection" id="CollectionGrid">
       {%- assign grid_index = 0 -%}
       {%- for pass in (1..2) -%}
         {% for product in collection.products %}
