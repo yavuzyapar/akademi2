@@ -156,8 +156,8 @@ başlık, kare renk seçicileri, çizgili açılır bölümler. Logo ve el yazı
 
 Sitenin tamamı tek bir akılda kalıcı palet kullanır (`assets/mavelania-atelier.css`, bölüm 8):
 **bordo / oxblood #7a1f2b** (düğmeler, duyuru çubuğu, kayan şerit, koyu bantlar), **koyu bordo #4f0f1a** (üzerine gelince),
-**konyak #c46a2b** (etiketler, numaralar), **altın #e7b866** (bordo üzerindeki işaretler), **kum #f1dfc1** zemin,
-**deve tüyü #ead3b0** ikinci zemin, **mürekkep #1c0f0d** yazı. Renkleri değiştirmek için yalnızca bu değişkenleri düzenlemek yeter.
+**konyak #c46a2b** (etiketler, numaralar), **altın #e7b866** (bordo üzerindeki işaretler), **açık safran #f7e6b0** zemin,
+**safran sarısı #f0d47e** ikinci zemin, **mürekkep #1c0f0d** yazı. Renkleri değiştirmek için yalnızca bu değişkenleri düzenlemek yeter.
 
 ## Ürün görselleri ve sıralama
 
@@ -280,6 +280,13 @@ Tema hiçbir şeyi uydurmaz; veri yoksa ilgili öğe hiç görünmez.
 - **Announcement bar** → kampanya adı, başlangıç/bitiş tarihi ve bağlantısı; iade süresi ve güvenli ödeme mesajları.
 - **Product info** → az stok uyarısı ve eşiği, ek ürünler (koleksiyon, adet), set (aç/kapa, indirim kodu ve metni).
 - **Footer** → bülten kaydı (aboneler Customers altında `newsletter` etiketiyle saklanır).
+
+**Ana sayfa filmleri ve "About" görseli:** bölümlerdeki dikey filmler sayfa
+kaydırılırken artık takip etmez; geniş ekranda başlığın üstünden ürünlerin
+altına kadar olan alanı doldurur, gerekirse üstten ve alttan kırpılır
+(`assets/mavelania-atelier.css` → bölüm 9). "About Mavelania" bölümündeki
+görsel `assets/home-house-atelier.webp` (atölye tezgâhında bordo süet çanta);
+eski `men-leather-briefcase-model.webp` dosyası temada duruyor, kullanılmıyor.
 
 ## SEO
 

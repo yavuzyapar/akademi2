@@ -243,37 +243,37 @@ body:not([data-page="home"]) .ms-footer h3 { font-family: var(--ms-mono) !import
    ─ deep      #4f0f1a  hover, the darkest bands
    ─ cognac    #c46a2b  eyebrows, numbers, badges, small marks
    ─ gold      #e7b866  marks on oxblood
-   ─ sand      #f1dfc1  the ground;  camel #ead3b0  the second ground
+   ─ saffron   #f7e6b0  the ground;  saffron #f0d47e  the second ground
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   --mv-oxblood: #7a1f2b;
   --mv-oxblood-deep: #4f0f1a;
   --mv-cognac: #c46a2b;
-  --mv-cognac-ink: #a14e1a;
+  --mv-cognac-ink: #8f4216;
   --mv-gold: #e7b866;
-  --mv-cream: #f1dfc1;
-  --mv-paper: #ead3b0;
+  --mv-cream: #f7e6b0;
+  --mv-paper: #f0d47e;
   --mv-ink: #1c0f0d;
 
   --tone-bg: var(--mv-cream);
   --tone-band: var(--mv-paper);
-  --tone-surface: #fbf2e3;
-  --tone-paper: #fbf2e3;
+  --tone-surface: #fffbee;
+  --tone-paper: #fffbee;
   --tone-header: var(--mv-cream);
   --tone-ink: var(--mv-ink);
-  --tone-soft: #43302a;
-  --tone-muted: #5e4a3f;
+  --tone-soft: #3a2e14;
+  --tone-muted: #5e4e26;
   --tone-line: rgba(28, 15, 13, .18);
   --tone-accent: var(--mv-cognac);
   --tone-seam: rgba(122, 31, 43, .45);
   --tone-sale: var(--mv-oxblood);
 
   --ms-bg: var(--mv-cream);
-  --ms-surface: #fbf2e3;
+  --ms-surface: #fffbee;
   --ms-tint: var(--mv-paper);
   --ms-ink: var(--mv-ink);
-  --ms-ink-soft: #43302a;
-  --ms-muted: #5e4a3f;
+  --ms-ink-soft: #3a2e14;
+  --ms-muted: #5e4e26;
   --ms-line: rgba(28, 15, 13, .18);
   --ms-leather: var(--mv-cognac);
   --ms-accent: var(--mv-cognac);
@@ -283,16 +283,16 @@ body:not([data-page="home"]) .ms-footer h3 { font-family: var(--ms-mono) !import
   --ms-cta-hover: var(--mv-oxblood-deep);
   --ms-cta-ink: #fff;
   --ms-sale: var(--mv-oxblood);
-  --ms-tag: #fbf2e3;
+  --ms-tag: #fffbee;
   --ms-seam: rgba(122, 31, 43, .4);
 
   --at-bg: var(--mv-cream);
   --at-surface: var(--mv-paper);
   --at-ink: var(--mv-ink);
-  --at-soft: #43302a;
-  --at-muted: #5e4a3f;
-  --at-rule: #d2b48a;
-  --at-border: #ad8c62;
+  --at-soft: #3a2e14;
+  --at-muted: #5e4e26;
+  --at-rule: #e2c77a;
+  --at-border: #b89a4a;
   --at-band: var(--mv-oxblood);
   --at-band-ink: var(--mv-cream);
   --at-accent: var(--mv-cognac);
@@ -355,3 +355,24 @@ body[data-page="product"] .mv-product-thumbs button[aria-current="true"] { borde
 
 /* Footer: paper ground with an oxblood top rule */
 .ms-footer { border-top: 3px solid var(--mv-oxblood) !important; }
+
+
+
+/* ── 9 Home chapter films stay in their place ────────────────────────────
+   The film no longer follows the page while scrolling. On wide screens it
+   fills the space from the top of the heading to the foot of the pieces,
+   cropped a little top and bottom when needed; on tablets it sits at the
+   top of its column in its own 9:16 shape. */
+@media (min-width: 700px) {
+  .ms-feature--film .ms-feature__media { position: static !important; top: auto !important; align-self: start; }
+}
+@media (min-width: 1180px) {
+  .ms-feature--film { grid-template-areas: "media head" "media grid" ". foot"; }
+  .ms-chapter--flip .ms-feature--film { grid-template-areas: "head media" "grid media" "foot ."; }
+  .ms-feature--film .ms-feature__media { align-self: stretch; display: flex; min-height: 0; }
+  .ms-feature--film .ms-feature__media .ms-film { flex: 1; width: 100%; height: auto; min-height: 0; aspect-ratio: auto; margin-inline: 0; }
+  .ms-feature--film .ms-feature__media .ms-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+}
+
+/* ── 10 House section: the atelier photograph, the bag kept whole ───────── */
+.ms-house__media img { object-position: center 58% !important; }
